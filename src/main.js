@@ -15,6 +15,7 @@ import { renderLesson } from './ui/views/lesson.js';
 import { renderPlayground } from './ui/views/playground.js';
 import { renderData } from './ui/views/data.js';
 import { renderProgress } from './ui/views/progress.js';
+import { renderStatisticsLab } from './ui/views/statisticsLab.js';
 
 /** 偏好設定（主題、練習場草稿）：跟學習進度分開存，清進度不會清偏好 */
 const prefs = {
@@ -90,7 +91,7 @@ async function boot() {
       const btn = document.getElementById('schema-btn');
       if (btn) {
         const c = await loadCourse(courseId || config.defaultCourseId);
-        btn.style.display = c?.dataset ? '' : 'none';
+        btn.style.display = c?.dataset && navKey !== 'statistics' ? '' : 'none';
       }
     } catch (e) {
       console.error(e);
@@ -107,6 +108,7 @@ async function boot() {
     ['/playground', show('playground', renderPlayground)],
     ['/data', show('data', renderData)],
     ['/progress', show('progress', renderProgress)],
+    ['/statistics-lab', show('statistics', renderStatisticsLab)],
   ], () => { location.hash = '#/'; });
 
   await router.start();

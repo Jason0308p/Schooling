@@ -142,6 +142,12 @@ prompt: '從 `orders` 找出 `status` 為 `completed` 的訂單',
 
 ---
 
+## 統計數值課程補充
+
+與會變動的 SQL generator 不同，統計推導可使用明確固定、版本化的虛構數據，讓讀者手算。每個發布課文需有數據 → 推導 → 結果 → 假設 → 解讀限制 → 改條件任務 → 面試答案規準；四選一題必須測推理而非只背名詞。新增／更改數值必須同步修改並實跑 `content/resources/statistics/examples.py`，再以官方 SciPy/statsmodels 獨立驗算，而非拿瀏覽器實作驗自己。
+
+`src/core/statistics.js` 是 DOM-independent 固定運算，不是任意程式執行。課文 Python fence／下載程式只供本機執行；未知 sigma 的小樣本 t 不能偷偷用 z，稀疏二比例不硬套常態近似。新題需在瀏覽器測不同題的答錯／答對，手機檢查長公式換行。正式發布邊界與未發布地圖以 `STATISTICS_LEARNING_PLAN.md` 為準。
+
 ## 驗證
 
 每次修改內容後：

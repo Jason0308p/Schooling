@@ -4,6 +4,9 @@
  * 沒有 load 的項目會顯示為「即將推出」。
  */
 export const catalog = [
+  { id: 'statistics-foundations', title: '統計基礎與推論：從資料變異到檢定力', level: '複習 → 實務', tags: ['統計', '推論', '檢定力'], blurb: '用數字重建抽樣、SE、CI、p值與MDE，含固定運算實驗室。', load: () => import('./courses/statistics-foundations/course.js') },
+  { id: 'statistics-methods', title: '統計方法選擇：比較、回歸與診斷', level: '複習 → 實務', tags: ['統計', '方法選擇', '回歸'], blurb: '實算Welch、配對、比例、ANOVA與回歸，說出假設與限制。', load: () => import('./courses/statistics-methods/course.js') },
+  { id: 'statistics-practice', title: '統計實務與面試：從指標到可信決策', level: '實務', tags: ['統計', '面試', '實驗設計'], blurb: '分母與cohort、SRM與guardrail、區隔與敏感度、四種threshold。', load: () => import('./courses/statistics-practice/course.js') },
   {
     id: 'sql-foundations',
     title: 'SQL 實戰分析：從零到能接需求',

@@ -3,8 +3,8 @@
 Schooling 是一個以真實工作情境為核心的免費互動學習平台。SQL 課程透過 sql.js 在瀏覽器內執行 SQLite，非 SQL 課程使用互動式選擇題；不需要後端、Docker 或外部資料庫。
 
 - 線上網站：`https://schooling.jason0308p.workers.dev`
-- 目前規模：13 門課、113 課、296 題、204 個課文範例
-- 課程領域：SQL、GA4、Looker Studio、產品數據、PRD、AI 工作術、資料結構與演算法面試
+- 目前規模：16 門課、125 課、320 題、204 個可執行 SQL 課文範例（另有 12 課統計數值案例）
+- 課程領域：獨立統計實務與面試、SQL、GA4、Looker Studio、產品數據、PRD、AI 工作術、資料結構與演算法面試
 - 學習功能：SQL 即時批改、MCQ 即時回饋、錯題複習、學習進度與完課證書
 
 ---
@@ -37,7 +37,8 @@ Schooling/
 │  └─ vendor/            第三方套件（sql.js、CodeMirror，已下載到本地）
 ├─ content/              課程內容（跟程式完全分開）
 │  ├─ catalog.js         課程目錄
-│  ├─ courses/           13 門課程的設定、單元、課文與題目
+│  ├─ courses/           16 門課程的設定、單元、課文與題目
+│  ├─ resources/statistics/ 固定教學 CSV、可下載 Python 及獨立驗算結果
 │  └─ datasets/          電商與 App 產品模擬資料集
 └─ tools/
    ├─ validate-content.mjs   內容驗證（新增/修改課程後必跑）
@@ -68,6 +69,18 @@ python tools/serve.py 8090
 # 驗證所有課程內容：每題標準答案能跑、批改器判對、常見錯誤寫法判錯、課文範例都能執行
 node tools/validate-content.mjs
 ```
+
+## 統計實務與面試路徑
+
+首頁「統計實務」分類：基礎與推論 → 方法選擇 → 實務與面試，共 3 門、12 課、24 題。每課包含數據推導、假設限制、改條件任務與面試評分規準；進階項目尚未發布，見 `docs/STATISTICS_LEARNING_PLAN.md`。
+
+開啟 `http://localhost:8090/#/statistics-lab` 可編輯數據，執行敘述統計、已知母體 sigma 的常態 95% 平均 CI，以及二比例近似推論。未知 sigma 的 t／Welch／Fisher／ANOVA／回歸由下載的 Python 重現，不假裝瀏覽器已支援。沒有新增後端或任意程式執行／自由分析評分。
+
+```bash
+uv run --python 3.13 content/resources/statistics/examples.py
+```
+
+需安裝 uv；依賴首次執行由 uv 安裝，不影響網站啟動。數值與瀏覽器驗證、精確 review 路由見 `docs/STATISTICS_VERIFICATION.md`。
 
 ## 學習進度存在哪
 

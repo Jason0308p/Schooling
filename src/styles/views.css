@@ -21,6 +21,17 @@
 .page-head-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .site-footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: var(--fs-sm); color: var(--muted); }
 
+/* Fixed-operation statistics lab: reuse existing surface and tokens. */
+.statistics-lab { max-width: 960px; }
+.statistics-prose { overflow-wrap: anywhere; }
+.lab-section { padding: 24px; }
+.lab-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 20px 0; }
+.lab-field { display: grid; gap: 6px; margin: 16px 0; max-width: 280px; font-weight: 600; }
+.statistics-lab input, .statistics-lab textarea { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); background: var(--surface); font: inherit; }
+.statistics-lab textarea { display: block; resize: vertical; margin: 8px 0; }
+.lab-output { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px 0; font-variant-numeric: tabular-nums; line-height: 1.8; }
+.statistics-lab pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
 /* ---------- 首頁 ---------- */
 .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding-top: 16px; }
 .hero h1 { font-size: var(--fs-2xl); line-height: 1.2; letter-spacing: -0.02em; }

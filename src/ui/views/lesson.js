@@ -31,7 +31,7 @@ export async function renderLesson(app, { courseId, lessonId }) {
   const paintSidebar = () => sidebar.replaceChildren(...sidebarContent(app, course, lesson.id));
   paintSidebar();
 
-  const article = h('article', { class: 'prose lesson-article' },
+  const article = h('article', { class: `prose lesson-article${course.id.startsWith('statistics-') ? ' statistics-prose' : ''}` },
     h('div', { class: 'skeleton' },
       h('div', { class: 'skeleton-block skeleton-title' }),
       h('div', { class: 'skeleton-block skeleton-line wide' }),
@@ -100,7 +100,7 @@ export async function renderLesson(app, { courseId, lessonId }) {
       article,
       exercises.length > 0 && h('section', { class: 'exercise-section' },
         h('h2', { class: 'section-title' }, '練習題'),
-        h('p', { class: 'muted' }, '先按「執行」看結果，確認合理再「送出答案」。答對後建議看一下解說。'),
+        h('p', { class: 'muted' }, course.dataset ? '先按「執行」看結果，確認合理再「送出答案」。答對後建議看一下解說。' : '先獨立推理再選答案；即時回饋只檢查選擇題，不代表已完成自由分析或口述評分。'),
         cards.map((c) => c.el)),
       completion,
       h('nav', { class: 'pager', 'aria-label': '上一課 / 下一課' },

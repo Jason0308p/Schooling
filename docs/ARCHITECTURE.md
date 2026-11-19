@@ -112,6 +112,12 @@
 - **改資料結構**：`schema` 加 1，在 `ProgressStore.migrate()` 寫轉換，舊資料不能丟。
 - **換儲存方式**（例如要做帳號、雲端同步）：寫一個新的 Adapter（實作 `load()` / `save()` / `clear()`），在 `main.js` 換掉 `LocalStorageAdapter`，畫面程式完全不用改。
 
+## 統計固定運算層
+
+`src/core/statistics.js` 不依賴 DOM，提供解析／敘述統計、母體 sigma 已知的固定95%常態平均CI、二比例pooled z與unpooled Wald CI。`src/ui/views/statisticsLab.js` 只讀使用者數字、呼叫純函式、用textContent呈現結果，路由為 `#/statistics-lab`；它不呼叫SQL引擎、不使用eval、不提供任意Python／JS後端。
+
+三門統計課皆 `dataset: null`，沿用 MCQ 與 localStorage 的既有進度格式。固定 synthetic CSV、下載的 SciPy/statsmodels 分析及核對JSON位於 `content/resources/statistics/`；Python **在本機重現，非瀏覽器執行**。更多方法不因課文提及而視為lab已實作。詳見 `STATISTICS_LEARNING_PLAN.md` 與 `STATISTICS_VERIFICATION.md`。
+
 ## 擴充點
 
 | 想做的事 | 改哪裡 | 需要改程式嗎 |

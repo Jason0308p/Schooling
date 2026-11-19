@@ -7,6 +7,7 @@ import { LEARNING_PATHS } from '../../core/learningPaths.js';
 
 const FILTERS = [
   { key: 'all', label: '全部' },
+  { key: 'statistics', label: '統計實務', match: c => c.id.startsWith('statistics-') },
   { key: 'sql', label: 'SQL 分析', match: c => c.id === 'sql-interview' || c.tags?.some(t => ['SQL', 'BigQuery', 'GA4', '資料分析'].includes(t)) },
   { key: 'coding', label: '程式面試', match: c => ['data-structures', 'algorithm-interview', 'coding-practice'].includes(c.id) },
   { key: 'ai', label: 'AI 工具', match: c => c.tags?.some(t => ['AI', 'Prompt', 'ChatGPT', 'Claude'].includes(t)) },
@@ -34,7 +35,7 @@ export async function renderHome(app) {
       h('div', { class: 'hero-copy' },
         h('p', { class: 'kicker' }, '真實工作技能的互動學習平台'),
         h('h1', {}, '學到用得上的技能，', h('br'), '在瀏覽器裡直接練'),
-        h('p', { class: 'lead' }, '從 SQL、GA4、Growth、PRD、AI 工作術到資料結構與演算法——依照你的職涯目標選一條路徑，每一課都有互動練習與即時解說。'),
+        h('p', { class: 'lead' }, '從統計實務、SQL、GA4、Growth、PRD、AI 工作術到資料結構與演算法——依照你的職涯目標選一條路徑，每一課都有互動練習與即時解說。'),
         h('div', { class: 'hero-cta' },
           h('button', { class: 'btn btn-primary btn-lg', type: 'button', onclick: () => {
             if (started) location.hash = `#/learn/${defaultCourse.id}/${next.lesson.id}`;
@@ -120,7 +121,8 @@ function learningPathCard(path, catalog, courseById, statsById, progress) {
       h('div', { class: 'catalog-progress' },
         h('div', { class: 'bar' }, h('i', { style: `width:${pct}%` })),
         h('span', {}, pct ? `路徑進度 ${pct}%` : `${entries.length} 門課 · 尚未開始`)),
-      h('a', { class: 'btn btn-primary', href }, pct ? '繼續這條路徑' : '開始這條路徑', icon('right'))));
+      h('a', { class: 'btn btn-primary', href }, pct ? '繼續這條路徑' : '開始這條路徑', icon('right')),
+      path.labHref && h('a', { class: 'btn btn-secondary btn-sm', href: path.labHref }, '開啟統計實驗室')));
 }
 
 function catalogSection(catalog, statsById) {

@@ -1,8 +1,11 @@
 # Schooling 課程版圖
 
-Schooling 以「工作中能直接使用」為課程設計原則。目前共有 **13 門課、113 課、296 題、204 個課文範例**。
+Schooling 以「工作中能直接使用」為課程設計原則。目前共有 **16 門課、125 課、320 題、204 個可執行 SQL 課文範例**，另有 12 課固定統計數值案例。
 
 ## 建議學習路徑
+
+- **獨立統計實務與面試**：統計基礎與推論 → 統計方法選擇 → 統計實務與面試，共 3 門／12 課／24 題。先備是平均與表格，不需先修 SQL。實驗室 `#/statistics-lab` 可改數據；Python 在本機重現，MCQ 不替代自由分析／口述。各課有計算、假設、限制、改條件與答案規準。完整分期見 [架構計畫](STATISTICS_LEARNING_PLAN.md)。
+- **統計後續（未發布）**：CUPED、cluster／ratio metrics、bootstrap、序貫設計、不劣／等效、logistic、校準與clustering；不能把這份規劃當已開放的執行功能。
 
 - **SQL 入門**：Excel → SQL → SQL 實戰分析 → SQL 面試題庫
 - **行銷分析**：SQL 實戰分析 → BigQuery × GA4 → Looker Studio → Growth Analytics

@@ -12,6 +12,14 @@ This file records durable decisions that future human and AI contributors need t
 - Affected areas: Files or workflows that must follow it.
 ```
 
+## 2026-11-19 — Independent statistics path and fixed-operation lab
+
+- Decision: Statistics uses three `dataset: null` courses with unique stf/stm/stp progress IDs. Each lesson includes fixed numerical data, derivation, assumptions, changed-condition reasoning and an interview rubric. Published v1 is 12 lessons / 24 MCQs; the later roadmap is explicitly unpublished.
+- Decision: `src/core/statistics.js` is DOM-independent and only implements descriptive sample statistics, normal 95% mean CI for externally known population sigma, and large-sample two-proportion pooled z / unpooled Wald CI. `#/statistics-lab` is a fixed-operation browser UI, not an arbitrary execution or free-form analysis grader. Non-SQL courses and this lab must not initialize SQLite.
+- Decision: Reproduce numerical examples with pinned SciPy/statsmodels in `content/resources/statistics/examples.py`, store independently generated fixtures, test invalid inputs and changed conditions, and distinguish shown/downloaded Python from browser execution. Preserve raw and sensitivity estimands instead of selecting significant results.
+- Reason: Numerical accuracy and analysis-unit assumptions matter more than claiming unsupported statistical coverage. Keep alpha, business decision boundaries, classification cost thresholds and segment cutoffs distinct; segment exploration is not confirmatory subgroup inference or clustering.
+- Affected areas: Statistics plan, content guide, curriculum, core math, home category/path, fixed-operation lab and tests. Current validator scope is 16 courses / 125 lessons / 320 exercises / 204 executable SQL examples. The root AGENTS.md scope/path summary could not be updated because protected-file policy denied that edit; this entry and README record the current state without bypassing the protection.
+
 ## 2026-10-28 — CI-only GitHub Actions
 
 - Decision: GitHub Actions runs validation only (syntax check, content validator, untracked `dist/`) on push/PR to `main`. It must not deploy. Any future auto-deploy requires GitHub Actions Secrets and explicit user approval.
