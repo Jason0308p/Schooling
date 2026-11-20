@@ -18,7 +18,7 @@ export const unit = {
           "type": "mcq",
           "title": "抽樣單位改變",
           "difficulty": 2,
-          "question": "將同一位員工的工單複製四次，平均仍6；能直接把 SE 從1.414降為0.707嗎？",
+          "question": "CTA專案RUN-IN審核時間平均6。把同一審核員資料複製四次，能把SE從1.414直接降至.707嗎？",
           "options": [
             "可以，總列數四倍",
             "不行，複製不是獨立新資訊",
@@ -33,7 +33,7 @@ export const unit = {
           "type": "mcq",
           "title": "變異的對象",
           "difficulty": 2,
-          "question": "20位獨立員工，SD仍3.1623，哪個解讀成立？",
+          "question": "CTA專案另收20位獨立審核員，工時SD仍3.1623；與原5人先導相比，哪個解讀成立？",
           "options": [
             "每筆工單波動變為0.7071",
             "SD和SE都減半",
@@ -47,7 +47,7 @@ export const unit = {
     },
     {
       "id": "stf-u01-l02",
-      "title": "信賴區間：未知 sigma 用 t，區間不替你保證因果",
+      "title": "信賴區間：比例差的不確定性與未知 sigma 的 t 旁支",
       "minutes": 35,
       "objectives": [
         "重算例題並區分估計目標與分析單位",
@@ -60,7 +60,7 @@ export const unit = {
           "type": "mcq",
           "title": "未知sigma",
           "difficulty": 2,
-          "question": "五筆資料計得s=3.1623。想縮窄CI，最合理作法？",
+          "question": "RUN-IN五筆審核時間算得s=3.1623，主管嫌CI太寬。哪個做法真的增加資訊，而非偷偷改模型？",
           "options": [
             "把s稱為已知sigma後用1.96",
             "收更多具代表性的獨立樣本，依條件重估CI",
@@ -75,7 +75,7 @@ export const unit = {
           "type": "mcq",
           "title": "區間對象",
           "difficulty": 2,
-          "question": "95%平均CI [2.0735,9.9265] 正確解讀是？",
+          "question": "RUN-IN平均審核時間95%CI [2.0735,9.9265]，主管要拿它承諾每件10分鐘內。正確解讀是？",
           "options": [
             "95%的工單都在這範圍",
             "下一筆95%會在這範圍",
@@ -102,11 +102,11 @@ export const unit = {
           "type": "mcq",
           "title": "條件機率",
           "difficulty": 2,
-          "question": "z=2雙尾p=.0455，哪項成立？",
+          "question": "MAIN合格詢價A100/1000、B150/1000，固定終點pooled雙尾p=.000723233，哪項成立？",
           "options": [
-            "H0只有4.55%機率為真",
-            "若H0及模型成立，至少如此極端統計量機率約4.55%",
-            "真效果等於4的機率95.45%",
+            "H0只有.0723233%機率為真",
+            "若零差異與模型成立，至少如此極端統計量機率約.0723233%",
+            "真實效果確定等於5pp，可以不看guardrail",
             "可以每天看，第一次小於.05就停而維持原alpha"
           ],
           "answer": 1,
@@ -117,7 +117,7 @@ export const unit = {
           "type": "mcq",
           "title": "未拒絕",
           "difficulty": 2,
-          "question": "固定分析得到p=.08，哪個下一步有根據？",
+          "question": "修版CTA另開新試驗，固定分析p=.08；主管說已證明無效。哪個下一步有根據？",
           "options": [
             "宣布兩組完全相同",
             "換單尾直到顯著",
@@ -144,7 +144,7 @@ export const unit = {
           "type": "mcq",
           "title": "規劃取捨",
           "difficulty": 2,
-          "question": "同alpha設計近似不變，MDE從2pp降1pp且要同power，應預期？",
+          "question": "CTA規劃合格詢價基準10%，想把MDE從2pp降1pp但保持alpha與power；局部近似應預期？",
           "options": [
             "n約四倍，須重新正式規劃",
             "n減半",
@@ -159,11 +159,11 @@ export const unit = {
           "type": "mcq",
           "title": "效果尺度",
           "difficulty": 2,
-          "question": "從10%升12%應如何對主管報告？",
+          "question": "CTA尚未開跑，規劃要偵測合格詢價10%升12%；如何表達，才不把規劃效果混成MAIN實績？",
           "options": [
             "增加2%，相對2%",
             "增加20pp",
-            "增加2pp，相對增加20%，並報CI與成本",
+            "規劃2pp、相對20%；實驗後另報估計CI與成本",
             "MDE就是實際觀察到效果"
           ],
           "answer": 2,

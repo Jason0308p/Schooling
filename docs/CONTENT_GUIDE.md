@@ -148,6 +148,8 @@ prompt: '從 `orders` 找出 `status` 為 `completed` 的訂單',
 
 `src/core/statistics.js` 是 DOM-independent 固定運算，不是任意程式執行。課文 Python fence／下載程式只供本機執行；未知 sigma 的小樣本 t 不能偷偷用 z，稀疏二比例不硬套常態近似。新題需在瀏覽器測不同題的答錯／答對，手機檢查長公式換行。正式發布邊界與未發布地圖以 `STATISTICS_LEARNING_PLAN.md` 為準。
 
+統計課同一Markdown需有基本概念／符號／最小例供查閱，以及同一專案的深入推導供順序學習。主試驗MAIN的成功定義、分析單位與窗口跨課固定；改成配對、稀疏、三組或觀察建模時，用資料契約標示獨立旁支與不能轉移的結論，不強迫所有方法分析同一實驗。新增數值fixture另檔擴充並保留舊鎖定結果；執行 `uv run --python 3.13 tools/check-statistics-snippets.py` 核對真正課文fences，而不是只跑相似公式。
+
 ## 驗證
 
 每次修改內容後：

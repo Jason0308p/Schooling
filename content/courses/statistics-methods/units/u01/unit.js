@@ -18,7 +18,7 @@ export const unit = {
           "type": "mcq",
           "title": "設計先行",
           "difficulty": 2,
-          "question": "同一會員更新前後各一次，最合適起點？",
+          "question": "CTA的PAIRED旁支讓同五位會員各測前後流程一次；與MAIN不同，分析的最合適起點？",
           "options": [
             "任意打散後Welch",
             "按會員算差，檢查差的獨立性與分布",
@@ -33,7 +33,7 @@ export const unit = {
           "type": "mcq",
           "title": "區間決策",
           "difficulty": 2,
-          "question": "Welch CI [-.8877,6.8877]，業務關心+2，哪項合理？",
+          "question": "CTA審核WELCH旁支B−A平均工時CI [-.8877,6.8877]分鐘，業務關心增加2分鐘；哪項合理？",
           "options": [
             "已排除+2",
             "已證明等效",
@@ -60,12 +60,12 @@ export const unit = {
           "type": "mcq",
           "title": "重複事件",
           "difficulty": 2,
-          "question": "B有150次購買但僅50位購買者，分母1000位分派者，二元轉換率為？",
+          "question": "假設MAIN稽核發現B的150其實是50人重複提交的合格詢價事件，分母1000位分派者；去重後二元率為？",
           "options": [
             "15%",
             "5%，須用成功使用者50重算",
             "150/50=300%",
-            "先刪未購買者再算"
+            "先刪未詢價者再算"
           ],
           "answer": 1,
           "explanation": "二元每人轉換需用去重成功人數，事件數不等於成功使用者。"
@@ -75,7 +75,7 @@ export const unit = {
           "type": "mcq",
           "title": "稀疏表",
           "difficulty": 2,
-          "question": "表[[1,9],[8,2]]想推論關聯，哪個有根據？",
+          "question": "獨立SPARSE企業詢價先導表[[1,9],[8,2]]，非MAIN切片；何種推論方式有根據？",
           "options": [
             "保留普通Wald因總樣本20夠大",
             "將每格乘100當增加樣本",
@@ -102,7 +102,7 @@ export const unit = {
           "type": "mcq",
           "title": "整體與兩兩",
           "difficulty": 2,
-          "question": "三組ANOVA若顯著，最精確結論？",
+          "question": "THREE旁支測三版本的完成時間，若獨立ANOVA顯著，最精確結論？",
           "options": [
             "全部配對都顯著",
             "至少一個母體均值不同，需合適比較定位",
@@ -117,7 +117,7 @@ export const unit = {
           "type": "mcq",
           "title": "設計反例",
           "difficulty": 2,
-          "question": "同三人各測三版本，能用本課獨立ANOVA嗎？",
+          "question": "若THREE改成同三人各測三版本，9列時間能沿用本課獨立ANOVA嗎？",
           "options": [
             "可，9筆都不同列",
             "可，只需Bonferroni",
@@ -144,11 +144,11 @@ export const unit = {
           "type": "mcq",
           "title": "因果限制",
           "difficulty": 2,
-          "question": "觀察市場的斜率.6最合理說法？",
+          "question": "CTA歷史市場OLS旁支中，投放與合格詢價量斜率.6；高需求市場也拿更多預算。最合理說法？",
           "options": [
-            "每加1預算必使銷售增加.6",
+            "每加1預算必使合格詢價量增加.6",
             "此線性擬合關係為.6，因果仍需設計與識別假設",
-            "R²=.6證明60%銷售由預算造成",
+            "R²=.6證明60%詢價由預算造成",
             "p>.05表示預測全無價值"
           ],
           "answer": 1,
@@ -159,7 +159,7 @@ export const unit = {
           "type": "mcq",
           "title": "穩健SE邊界",
           "difficulty": 2,
-          "question": "殘差漏斗且有未量測需求混淆，使用HC標準誤會？",
+          "question": "CTA的OLS旁支殘差呈漏斗、且有未量測需求混淆；改HC標準誤能修到哪裡？",
           "options": [
             "消除混淆",
             "自動修正非線性",

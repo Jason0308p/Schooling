@@ -18,12 +18,12 @@ export const unit = {
           "type": "mcq",
           "title": "成熟cohort",
           "difficulty": 2,
-          "question": "註冊兩天的人還沒D7資料，計D7 retention應？",
+          "question": "CTA專案追蹤註冊cohort，才註冊兩天的人沒有D7資料，計D7 retention應？",
           "options": [
             "當作第7天不活躍",
             "放入已成熟D7分母",
             "將未成熟cohort另列，不當0",
-            "改用購買事件代替活躍"
+            "改用詢價事件代替活躍"
           ],
           "answer": 2,
           "explanation": "觀察窗口未滿不是未留存；需與已滿窗口cohort分開。"
@@ -33,7 +33,7 @@ export const unit = {
           "type": "mcq",
           "title": "缺失界線",
           "difficulty": 2,
-          "question": "已知110人合資格，20買，10人結果缺失，其餘80未買。可說？",
+          "question": "獨立FUNNEL先導已知110人合資格，20人有合格詢價、10人結果缺失、80人無；可說？",
           "options": [
             "轉換必為20%",
             "轉換介於18.18%至27.27%，此為缺失情境界線不是CI",
@@ -60,7 +60,7 @@ export const unit = {
           "type": "mcq",
           "title": "SRM處置",
           "difficulty": 2,
-          "question": "50:50計畫卻550:450，SRM p=.001565，門檻.01，應？",
+          "question": "SRM-FAIL先導計畫50:50卻550:450，品質p=.001565低於.01；MAIN則另有1000/1000資料。應？",
           "options": [
             "隨機刪A100人",
             "直接用轉換p值覆蓋",
@@ -75,7 +75,7 @@ export const unit = {
           "type": "mcq",
           "title": "決策門檻",
           "difficulty": 2,
-          "question": "Primary CI下界+2.1095pp超過商業+2pp，但錯誤率觀察惡化2pp超過預設1pp上限，依題示規則？",
+          "question": "MAIN合格詢價CI下界+2.1095pp超過商業+2pp，但表單錯誤率觀察+2pp超過預設+1pp暫停線，依規則？",
           "options": [
             "上線，因p很小",
             "暫不上線先查安全問題，不能讓primary覆蓋guardrail",
@@ -102,7 +102,7 @@ export const unit = {
           "type": "mcq",
           "title": "反轉原因",
           "difficulty": 2,
-          "question": "四格各群B較高、總體A較高，最合理解釋？",
+          "question": "CTA歷史SEGMENT觀察旁支各需求群B較高，總體卻A84%、B51%；最合理解釋？",
           "options": [
             "B每群勝所以總體一定勝，資料必錯",
             "群體組成不同，需先定目標權重並檢查混淆",
@@ -117,7 +117,7 @@ export const unit = {
           "type": "mcq",
           "title": "子群推論",
           "difficulty": 2,
-          "question": "新客p=.04，舊客p=.20，能證明效果在兩群不同嗎？",
+          "question": "後續CTA試驗預設兩種需求客群，一群p=.04、一群p=.20；能證明兩群CTA效果不同嗎？",
           "options": [
             "能，兩p跨.05",
             "能，先刪舊客",
@@ -144,7 +144,7 @@ export const unit = {
           "type": "mcq",
           "title": "敏感度報告",
           "difficulty": 2,
-          "question": "原始均值差-16，cap20後差0，最誠實報告？",
+          "question": "CTA獨立VALUE先導原始價值均值B−A為-16，cap20後0；沒有MAIN成交資料。最誠實報告？",
           "options": [
             "只報0，因較穩健",
             "只報顯著版本",
@@ -159,7 +159,7 @@ export const unit = {
           "type": "mcq",
           "title": "成本閾值",
           "difficulty": 2,
-          "question": "FP成本1、FN成本9，校準機率p=.2，兩個預期成本為何？",
+          "question": "CTA銷售聯絡旁支假設合格預測機率已校準q=.2，FP成本1、FN成本9，兩個預期成本為何？",
           "options": [
             "positive .8、negative1.8，選positive",
             "positive1.8、negative.8，選negative",

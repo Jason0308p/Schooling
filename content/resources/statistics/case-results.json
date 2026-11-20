@@ -1,0 +1,73 @@
+{
+  "main_counts": {
+    "A": {
+      "qualified": 100,
+      "n": 1000,
+      "clicked": 300,
+      "error": 20
+    },
+    "B": {
+      "qualified": 150,
+      "n": 1000,
+      "clicked": 450,
+      "error": 40
+    }
+  },
+  "main_A_sd": 0.30000000000000004,
+  "main_A_se_n1000": 0.009486832980505138,
+  "main_A_se_n4000": 0.004743416490252569,
+  "main_null_se": 0.01479019945774904,
+  "main_z": 3.3806170189140654,
+  "main_p": 0.0007232327164301953,
+  "main_ci": [
+    0.021094683992369637,
+    0.07890531600763037
+  ],
+  "main_click_rates": [
+    0.3,
+    0.45
+  ],
+  "main_conditional_qualified": [
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "main_srm": [
+    0.0,
+    1.0
+  ],
+  "guardrail_se": 0.007615773105863908,
+  "guardrail_ci": [
+    0.005073358998077992,
+    0.03492664100192201
+  ],
+  "hypothetical_B20missing_delta_bounds": [
+    0.04999999999999999,
+    0.07
+  ],
+  "hypothetical_fixed_dedup_difference": -0.05,
+  "hypothetical_new_error_difference": 0.005000000000000001,
+  "paired_shift_mean": 3.0,
+  "paired_shift_se": 0.4472135954999579,
+  "paired_shift_t": 6.708203932499369,
+  "fisher_enumerated_p": 0.005477494641581329,
+  "anova_doubled_within_ss": 96.0,
+  "anova_doubled_within_F": 0.75,
+  "anova_doubled_within_p": 0.512,
+  "ols_slope_se": 0.28284271247461895,
+  "ols_slope_t": 2.1213203435596433,
+  "ols_scaled_coefficients": [
+    2.1999999999999993,
+    0.06000000000000002
+  ],
+  "target80_standardized": [
+    0.78,
+    0.8400000000000001
+  ],
+  "rough_n": 3834.605132347649,
+  "hypothetical_200_daily_enrollment_days": 39,
+  "effect_scale_10000_CI": [
+    210.9468399236964,
+    789.0531600763037
+  ],
+  "FN4_FP1_threshold": 0.2
+}

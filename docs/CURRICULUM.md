@@ -6,6 +6,7 @@ Schooling 以「工作中能直接使用」為課程設計原則。目前共有 
 
 - **獨立統計實務與面試**：統計基礎與推論 → 統計方法選擇 → 統計實務與面試，共 3 門／12 課／24 題。先備是平均與表格，不需先修 SQL。實驗室 `#/statistics-lab` 可改數據；Python 在本機重現，MCQ 不替代自由分析／口述。各課有計算、假設、限制、改條件與答案規準。完整分期見 [架構計畫](STATISTICS_LEARNING_PLAN.md)。
 - **統計後續（未發布）**：CUPED、cluster／ratio metrics、bootstrap、序貫設計、不劣／等效、logistic、校準與clustering；不能把這份規劃當已開放的執行功能。
+- **統計雙入口與角色分支**：已發布12課同一CTA合格詢價專案，保留基本概念／符號供查閱，再以MAIN與明確獨立旁支推導到上線備忘錄。DA後續交漏斗／cohort／RFM與歸因對照，DS後續交防洩漏的預測驗證與模型比較，DE後續交抽樣／漂移／異常調查runbook；這些進階產物仍未發布，不因提及模型而宣稱lab能跑。
 
 - **SQL 入門**：Excel → SQL → SQL 實戰分析 → SQL 面試題庫
 - **行銷分析**：SQL 實戰分析 → BigQuery × GA4 → Looker Studio → Growth Analytics

@@ -1,6 +1,60 @@
 import { test, expect } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 const fixtures = JSON.parse(readFileSync(new URL('../content/resources/statistics/verified-results.json', import.meta.url), 'utf8'));
+const caseFixtures = JSON.parse(readFileSync(new URL('../content/resources/statistics/case-results.json', import.meta.url), 'utf8'));
+const statisticsCourses = [['statistics-foundations', 'stf'], ['statistics-methods', 'stm'], ['statistics-practice', 'stp']];
+
+test('案例教材契約：雙讀法、數值作業、MAIN語意與所有內部連結', async () => {
+  const routes = new Set();
+  for (const [course, prefix] of statisticsCourses) {
+    routes.add(`#/course/${course}`);
+    for (let n=1;n<=4;n++) routes.add(`#/learn/${course}/${prefix}-u01-l0${n}`);
+  }
+  routes.add('#/statistics-lab');
+  let totalSnippets = 0;
+  for (const [course] of statisticsCourses) {
+    const { unit } = await import(`../content/courses/${course}/units/u01/unit.js`);
+    for (const lesson of unit.lessons) {
+      const text = readFileSync(new URL(lesson.body), 'utf8');
+      for (const expected of ['觀念查閱／複習','案例完整推導','基本概念與符號','MAIN','模擬教學資料','案例改條件任務','解答','評分規準']) expect(text, lesson.id).toContain(expected);
+      expect(text, lesson.id).toMatch(/^## 基本概念與符號\s*$/m);
+      const snippets = [...text.matchAll(/^```python\s*$/gm)];
+      expect(snippets.length).toBe(2); totalSnippets += snippets.length;
+      expect(text).not.toContain('官方方法參考');
+      for (const [, target] of text.matchAll(/\]\(([^)]+)\)/g)) {
+        if (target.startsWith('#/')) expect(routes.has(target), `${lesson.id}: ${target}`).toBe(true);
+        else if (target.startsWith('content/')) expect(existsSync(new URL(`../${target}`, import.meta.url)), target).toBe(true);
+      }
+      for (const exercise of lesson.exercises) {
+        expect(exercise.options).toHaveLength(4);
+        expect(exercise.question).toMatch(/CTA|MAIN|RUN-IN|SPARSE|THREE|FUNNEL|SEGMENT|VALUE|SRM-FAIL/);
+      }
+    }
+  }
+  expect(totalSnippets).toBe(24);
+  expect(caseFixtures.main_counts).toEqual({ A: { qualified:100,n:1000,clicked:300,error:20 }, B: { qualified:150,n:1000,clicked:450,error:40 } });
+  expect(caseFixtures.guardrail_ci[0]).toBeLessThan(.01);
+  expect(caseFixtures.guardrail_ci[1]).toBeGreaterThan(.01);
+});
+
+for (const width of [1440,390]) {
+  test(`完整案例12課雙層標題與公式表格無溢出 ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height:900 });
+    for (const [course,prefix] of statisticsCourses) {
+      for (let n=1;n<=4;n++) {
+        await page.goto(`/#/learn/${course}/${prefix}-u01-l0${n}`);
+        await page.waitForLoadState('networkidle');
+        await expect(page.locator('.lesson-article')).toContainText('基本概念與符號');
+        await expect(page.locator('.lesson-article')).toContainText('案例完整推導');
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      }
+    }
+    await expect(page.locator('.lesson-article')).toContainText('決策備忘錄');
+    await page.locator('.lesson-article a[href="#/learn/statistics-foundations/stf-u01-l01"]').click();
+    await expect(page.locator('.lesson-article')).toContainText('全程地圖');
+  });
+}
+
 
 for (const [courseId, prefix] of [['statistics-foundations', 'stf'], ['statistics-methods', 'stm'], ['statistics-practice', 'stp']]) {
   for (let number = 1; number <= 4; number++) {
@@ -62,7 +116,7 @@ for (const width of [1440, 390]) {
 }
 
 test('下載資源與發布規模一致，所有課程為dataset:null', async ({ request }) => {
-  for (const file of ['examples.py', 'verified-results.json', 'teaching-data.csv']) expect((await request.get(`/content/resources/statistics/${file}`)).ok()).toBe(true);
+  for (const file of ['examples.py', 'verified-results.json', 'teaching-data.csv','case-results.json','case-contract.md']) expect((await request.get(`/content/resources/statistics/${file}`)).ok()).toBe(true);
   const { catalog } = await import('../content/catalog.js');
   const courses = await Promise.all(catalog.filter(c => c.id.startsWith('statistics-')).map(async c => (await c.load()).course));
   expect(courses).toHaveLength(3);
@@ -91,6 +145,9 @@ test('二比例 pooled z / unpooled CI 對照獨立 statsmodels fixture', async 
   expect(r.p).toBeCloseTo(f.p, 7);
   expect(r.low).toBeCloseTo(f.wald_ci[0], 12);
   expect(r.high).toBeCloseTo(f.wald_ci[1], 12);
+  const guardrail = twoProportions(40,1000,20,1000);
+  expect(guardrail.low).toBeCloseTo(caseFixtures.guardrail_ci[0],12);
+  expect(guardrail.high).toBeCloseTo(caseFixtures.guardrail_ci[1],12);
   const swapped = twoProportions(100, 1000, 150, 1000);
   expect(swapped.z).toBeCloseTo(-r.z, 12);
   expect(swapped.p).toBeCloseTo(r.p, 12);

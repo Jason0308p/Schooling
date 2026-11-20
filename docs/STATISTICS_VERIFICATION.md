@@ -1,9 +1,24 @@
-# 統計第一版：驗證與本機 review
+# 統計課：驗證與本機 review
+
+## 本輪教學修正（目前狀態）
+
+12課已改為同一模擬CTA合格詢價專案，保留基本概念／符號供獨立查閱，再深入推導MAIN與明確獨立旁支。24題已改為案例推理，所有發布ID不變。起點 `#/learn/statistics-foundations/stf-u01-l01`、末課備忘錄 `#/learn/statistics-practice/stp-u01-l04`，既有下表路由全部保留。
+
+- `uv run --python 3.13 content/resources/statistics/examples.py --check-fixtures`：原有fixtures未改，新增case-results.json的31欄輸出及CSV契約均通過。
+- `uv run --python 3.13 tools/check-statistics-snippets.py`：12課的**24個實際Python fences**逐一執行、assertions全過。
+- `node tools/validate-content.mjs`：125課、320題、204個SQL課文run範例全部通過；統計fences不混算成SQL。
+- `npm test`：**33 passed (26.8s)**；包括12課各新鮮題目答錯e01／答對e02、兩種寬度遍歷全部12課、資料／路由／來源標籤契約、lab、下載與既有SQL／非SQL回歸。
+- 121個src／content／tools的JS／MJS通過`node --check`；三個unit的所有ID與HEAD原版逐一相同。`git diff --check`通過。
+- 可逆mutation只移除首課定義標題，新契約測試確實失敗；僅還原該行後完整suite通過。第一輪另抓到一題缺MAIN情境標籤，已補明，未放寬檢查。
+- 真實瀏覽器目視1440首課、390最終備忘錄，mobile scrollWidth=390；用現有8090本機靜態頁檢查。另起背景server嘗試因`stdin is not a tty`結束，沒有為此新建後端或終止既有server。
+- 單獨複製下載Python到scratch（沒有同目錄CSV）實跑成功；存在CSV時需核對契約，空CSV不能靜默fallback。
+
+教學修正與來源查核記錄見[STATISTICS_TEACHING_REVISION.md](STATISTICS_TEACHING_REVISION.md)；MAIN與各旁支資料對照見 `content/resources/statistics/case-contract.md`。DA／DS／DE後續模型與產物只是規劃，未發布；lab固定運算範圍不變。以下保留首版的數值基準與歷史驗證，**30 tests／12 fences是首版紀錄，不是本輪總數**。
 
 ## 發布範圍
 
 - 3 門新增課、3 個已發布單元、12 課、24 道四選一推理題；全部 `dataset: null`。
-- 全站實際 validator：**125 課、320 題、204 個可執行 SQL 課文範例，全部通過**；catalog 與首頁測試確認 **16 門**。另有12個統計課文 Python snippet，不混算成 SQL run 範例。
+- 全站實際 validator：**125 課、320 題、204 個可執行 SQL 課文範例，全部通過**；catalog 與首頁測試確認 **16 門**。目前另有24個統計課文 Python snippets，不混算成 SQL run 範例。
 - 先建立 `STATISTICS_LEARNING_PLAN.md` 再建立內容與程式。第一版只是有界實務複習，未聲稱涵蓋完整統計學；CUPED、cluster／ratio、bootstrap、正式序貫、不劣／等效及clustering等仍未發布。
 
 ## 本機檢查入口
@@ -31,7 +46,7 @@
 
 Exercise ID為 `stf.u01.l01.e01`／`e02`，課數遞增至l04；另外兩門同結構使用 `stm`／`stp`。不變更任何既有發布ID。每課均有資料、推導、假設與限制、改條件任務、面試提示及合格／完整／不合格規準；MCQ只測推理，不自動評分自由分析或口述。
 
-## 實際執行證據
+## 首版歷史執行證據（本輪結果見頂端）
 
 1. `uv run --python 3.13 content/resources/statistics/examples.py --write-fixtures`：成功執行 Python 3.13、SciPy **1.18.1**、statsmodels **0.15.0**；結果存於 `content/resources/statistics/verified-results.json`。該檔包括12課數值與12個獨立二比例fixture，沒有從瀏覽器實作反算答案。
 2. 逐一擷取並在同一套SciPy/statsmodels環境執行12個課文 `python` fenced snippets：**12個全數執行，assertions passed**。包含 t／Welch／Fisher／ANOVA／OLS、樣本規劃、SRM、缺失／區隔與成本計算。執行是本機作者驗證，不是新建任意程式執行服務。

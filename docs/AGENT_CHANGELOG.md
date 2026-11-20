@@ -12,6 +12,13 @@ This file records durable decisions that future human and AI contributors need t
 - Affected areas: Files or workflows that must follow it.
 ```
 
+## 2026-11-20 — Layered statistics pedagogy with one running project
+
+- Decision: Keep standalone definitions and symbols plus sequential deep derivations in the same lesson source. Use one synthetic CTA qualified-inquiry decision case across the 12 published lessons, not an unrelated example per term.
+- Decision: MAIN has fixed user-level measurement and windows; paired/time/ANOVA/OLS/sparse/failed-SRM studies are explicitly separate project branches and cannot be merged or used to support MAIN causal claims. End with an uncertainty, commercial-threshold and guardrail decision memo.
+- Decision: Preserve original numerical fixtures; add case-results.json and execute actual lesson fences with tools/check-statistics-snippets.py. Tests verify dual headings, internal routes, data semantics and all 12 lessons at 1440/390 widths, but do not claim these checks prove learner mastery.
+- Scope: DA/DS/DE practical branches and junior/mid/senior deliverables are a plan, not newly implemented models, execution features or backend infrastructure. Existing IDs and protected instruction files remain unchanged; no push/deploy is implied.
+
 ## 2026-11-19 — Independent statistics path and fixed-operation lab
 
 - Decision: Statistics uses three `dataset: null` courses with unique stf/stm/stp progress IDs. Each lesson includes fixed numerical data, derivation, assumptions, changed-condition reasoning and an interview rubric. Published v1 is 12 lessons / 24 MCQs; the later roadmap is explicitly unpublished.

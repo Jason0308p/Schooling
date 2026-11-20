@@ -21,6 +21,8 @@ paired_difference,after_minus_before,4,,3,,
 paired_difference,after_minus_before,5,,3,,
 proportion,A,,,,100,1000
 proportion,B,,,,150,1000
+main_click,A,,,,300,1000
+main_click,B,,,,450,1000
 fisher,A,,,,1,10
 fisher,B,,,,8,10
 anova,A,1,,2,,

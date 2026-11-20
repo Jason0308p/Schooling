@@ -46,6 +46,69 @@ report: dict[str, Any] = {
     'stp-u01-l04': {'raw_A':np.mean([10,10,10,10,100]),'raw_B':np.mean([12,12,12,12,12]),'raw_difference_BminusA':12-28,'capped_A_at20':np.mean([10,10,10,10,20]),'capped_B_at20':12.,'capped_difference':12-12,'classifier_cost_threshold':1/(1+9),'cost_predict_positive_p02':1*(1-.2),'cost_predict_negative_p02':9*.2,'business_min_lift_pp':2.,'alpha':.05},
 }
 
+# Keep original fixtures unchanged. Additional coherent-case outputs live separately.
+import math
+import csv
+import io
+csv_path = Path(__file__).with_name('teaching-data.csv')
+with csv_path.open(encoding='utf-8') if csv_path.exists() else io.StringIO('') as csv_file:
+    rows = list(csv.DictReader(csv_file))
+if csv_path.exists():
+    assert rows, 'An existing CSV must not silently fall back to the embedded example.'
+def count_row(case, group):
+    found = [r for r in rows if r['case'] == case and r['group'] == group]
+    assert len(found) == 1, (case, group)
+    return int(found[0]['successes']), int(found[0]['total'])
+main = {g: {'qualified': count_row('proportion', g)[0],
+            'n': count_row('proportion', g)[1],
+            'clicked': count_row('main_click', g)[0],
+            'error': count_row('guardrail', g)[0]} for g in ['A', 'B']} if rows else {
+                'A': {'qualified':100,'n':1000,'clicked':300,'error':20},
+                'B': {'qualified':150,'n':1000,'clicked':450,'error':40}}
+assert main == {'A': {'qualified':100,'n':1000,'clicked':300,'error':20},
+                'B': {'qualified':150,'n':1000,'clicked':450,'error':40}}
+for g in main.values():
+    assert 0 <= g['qualified'] <= g['clicked'] <= g['n']
+guard_se = np.sqrt(.04*.96/1000 + .02*.98/1000)
+guard_ci = stats.norm.interval(.95, loc=.02, scale=guard_se)
+k = np.arange(10)
+fisher_mass = stats.hypergeom.pmf(k,20,9,10)
+fisher_observed = stats.hypergeom.pmf(1,20,9,10)
+noisy_groups = [np.mean(g)+2*(np.array(g)-np.mean(g)) for g in [[2,4,6],[4,6,8],[6,8,10]]]
+changed_anova = stats.f_oneway(*noisy_groups)
+scaled_ols = sm.OLS(ry, sm.add_constant(rx*10)).fit()
+case_report = {
+    'main_counts': main,
+    'main_A_sd': np.sqrt(.1*.9),
+    'main_A_se_n1000': np.sqrt(.1*.9/1000),
+    'main_A_se_n4000': np.sqrt(.1*.9/4000),
+    'main_null_se': np.sqrt(.125*.875*(1/1000+1/1000)),
+    'main_z': z, 'main_p':p,
+    'main_ci': stats.norm.interval(.95, loc=.05, scale=se),
+    'main_click_rates': [300/1000,450/1000],
+    'main_conditional_qualified': [100/300,150/450],
+    'main_srm': [stats.chisquare([1000,1000]).statistic,stats.chisquare([1000,1000]).pvalue],
+    'guardrail_se': guard_se, 'guardrail_ci':guard_ci,
+    'hypothetical_B20missing_delta_bounds': [150/1000-.1,170/1000-.1],
+    'hypothetical_fixed_dedup_difference': 50/1000-100/1000,
+    'hypothetical_new_error_difference': 25/1000-20/1000,
+    'paired_shift_mean':(d+1).mean(), 'paired_shift_se':stats.sem(d+1),
+    'paired_shift_t':stats.ttest_1samp(d+1,0).statistic,
+    'fisher_enumerated_p':fisher_mass[fisher_mass <= fisher_observed*(1+1e-12)].sum(),
+    'anova_doubled_within_ss':sum(sum((g-g.mean())**2) for g in noisy_groups),
+    'anova_doubled_within_F':changed_anova.statistic,
+    'anova_doubled_within_p':changed_anova.pvalue,
+    'ols_slope_se':ols.bse[1], 'ols_slope_t':ols.tvalues[1],
+    'ols_scaled_coefficients':scaled_ols.params,
+    'target80_standardized':[.8*.9+.2*.3,.8*.95+.2*.4],
+    'rough_n':2*(stats.norm.ppf(.975)+stats.norm.ppf(.8))**2/h**2,
+    'hypothetical_200_daily_enrollment_days':math.ceil(2*math.ceil(required)/200),
+    'effect_scale_10000_CI':np.array(stats.norm.interval(.95,loc=.05,scale=se))*10000,
+    'FN4_FP1_threshold':1/(1+4),
+}
+assert np.isclose(case_report['fisher_enumerated_p'],fisher.pvalue)
+assert np.isclose(scaled_ols.rsquared,ols.rsquared)
+
 report['_lab_proportion_fixtures'] = []
 for n in [50, 1000, 10000]:
     for p_b, p_a in [(.2, .3), (.5, .6), (.1, .1), (.9, .8), (.02, .03)]:
@@ -64,10 +127,14 @@ def clean(v):
 if __name__ == '__main__':
     result=clean(report)
     print(json.dumps(result,indent=2,ensure_ascii=False))
+    print('Running case (synthetic):')
+    print(json.dumps(clean(case_report),indent=2,ensure_ascii=False))
     # Optional explicit artifact update, never implicit file writes.
     import sys
     if '--write-fixtures' in sys.argv:
         Path(__file__).with_name('verified-results.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    if '--write-case-fixtures' in sys.argv:
+        Path(__file__).with_name('case-results.json').write_text(json.dumps(clean(case_report),indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     if '--check-fixtures' in sys.argv:
         import math
         expected = json.loads(Path(__file__).with_name('verified-results.json').read_text(encoding='utf-8'))
@@ -81,4 +148,6 @@ if __name__ == '__main__':
             else:
                 assert math.isclose(actual, wanted, rel_tol=1e-10, abs_tol=1e-12), (key, actual, wanted)
         check(result, expected)
+        check(clean(case_report), json.loads(Path(__file__).with_name('case-results.json').read_text(encoding='utf-8')), 'running_case')
         print('PASS: 12 lesson numerical examples and independent lab fixtures match.')
+        print('PASS: coherent MAIN counts, changed conditions and case fixtures match independently.')

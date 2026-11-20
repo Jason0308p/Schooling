@@ -17,15 +17,16 @@ Schooling 使用 GitHub Actions 在程式碼進入 `main` 或建立 Pull Request
 
 ## 瀏覽器煙霧測試（第二個 job：`e2e`）
 
-用 Playwright（Chromium）對本機靜態伺服器（`tools/static-server.mjs`）跑 `tests/smoke.spec.js`：
+用 Playwright（Chromium）對本機靜態伺服器（`tools/static-server.mjs`）跑 `npm test`，涵蓋 `tests/smoke.spec.js` 與 `tests/statistics.spec.js`：
 
-- 首頁顯示 13 張課程卡，且不載入 sql.js／WASM
+- 首頁顯示 16 張課程卡，且不載入 sql.js／WASM
 - 課程搜尋
 - 非 SQL 課 MCQ 作答與回饋
 - SQL 課送出標準答案後標記已完成
 - Dashboard 與推薦區塊
 - 練習場與資料表頁可開啟
 - 三門程式面試新課的答錯／答對、首頁分類與手機版（全套共 11 項煙霧測試）
+- 統計數值fixture、12課新題答錯／答對、雙讀法／內部路由／資料契約、全部12課1440／390無溢出、固定lab與下載資源；目前兩個spec合計33項。這些是本機／瀏覽器自動檢查，不等於自由分析或教學成效評分。
 
 任何頁面出現未捕捉的 JS 錯誤都會讓測試失敗。失敗時會上傳 trace（保留 7 天）。
 
@@ -37,7 +38,7 @@ npx playwright install chromium
 npm test
 ```
 
-新增課程數量時，記得同步更新 `tests/smoke.spec.js` 內的課程卡數量（目前 10）。
+新增課程數量時，記得同步更新 `tests/smoke.spec.js` 內的課程卡數量（目前16）。統計數值另在作者本機執行 `uv run --python 3.13 content/resources/statistics/examples.py --check-fixtures` 及 `uv run --python 3.13 tools/check-statistics-snippets.py`；現有GitHub workflow未安裝SciPy／statsmodels，不宣稱雲端已跑這兩個Python命令。
 
 ## 結果判讀
 

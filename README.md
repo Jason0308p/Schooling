@@ -74,6 +74,8 @@ node tools/validate-content.mjs
 
 首頁「統計實務」分類：基礎與推論 → 方法選擇 → 實務與面試，共 3 門、12 課、24 題。每課包含數據推導、假設限制、改條件任務與面試評分規準；進階項目尚未發布，見 `docs/STATISTICS_LEARNING_PLAN.md`。
 
+12課以同一模擬「原頁A vs新增CTA的B，是否提升合格詢價且值得上線」專案串連，同課可走**觀念查閱／複習**或**案例完整推導**。起點 `#/learn/statistics-foundations/stf-u01-l01`，終點 `#/learn/statistics-practice/stp-u01-l04` 有完整決策備忘錄。工時／配對／三版本／回歸是明確獨立旁支，不假裝同一份實驗；角色分支僅列後續交付，不把模型名稱清單當已發布課。
+
 開啟 `http://localhost:8090/#/statistics-lab` 可編輯數據，執行敘述統計、已知母體 sigma 的常態 95% 平均 CI，以及二比例近似推論。未知 sigma 的 t／Welch／Fisher／ANOVA／回歸由下載的 Python 重現，不假裝瀏覽器已支援。沒有新增後端或任意程式執行／自由分析評分。
 
 ```bash

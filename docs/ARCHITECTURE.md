@@ -118,6 +118,8 @@
 
 三門統計課皆 `dataset: null`，沿用 MCQ 與 localStorage 的既有進度格式。固定 synthetic CSV、下載的 SciPy/statsmodels 分析及核對JSON位於 `content/resources/statistics/`；Python **在本機重現，非瀏覽器執行**。更多方法不因課文提及而視為lab已實作。詳見 `STATISTICS_LEARNING_PLAN.md` 與 `STATISTICS_VERIFICATION.md`。
 
+教學內容現在使用同一CTA合格詢價專案，單一Markdown內保留「觀念查閱／複習」與「案例完整推導」兩個入口，不新增路由或複製課程。MAIN與獨立旁支的資料契約見 `content/resources/statistics/case-contract.md`；設計改變才換方法，不把配對／ANOVA／OLS／SRM故障資料併回主試驗。原fixtures保留，新增數值鎖在 `case-results.json`，`examples.py --check-fixtures` 同時核對；`tools/check-statistics-snippets.py` 直接執行12課實際Python fences。共同核心後的DA／DS／DE分支仍是學習計畫，不是lab新運算。
+
 ## 擴充點
 
 | 想做的事 | 改哪裡 | 需要改程式嗎 |
