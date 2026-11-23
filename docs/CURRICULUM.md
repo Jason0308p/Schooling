@@ -1,14 +1,15 @@
 # Schooling 課程版圖
 
-Schooling 以「工作中能直接使用」為課程設計原則。目前共有 **17 門課、128 課、326 題、204 個可執行 SQL 課文範例**，另有 12 課固定統計數值案例。
+Schooling 以「工作中能直接使用」為課程設計原則。目前共有 **18 門課、131 課、332 題、204 個可執行 SQL 課文範例**，另有 12 課固定統計數值案例。
 
 ## 建議學習路徑
 
-- **DA工作交付（新增）**：`#/course/da-capstone`，3階段不同seed的六表專案，下載資料自行寫SQL/Python、品質稽核、cohort/funnel、效果/CI、敏感度、memo與答辯；6題MCQ只測方法，不是實務交付評分。先備SQL JOIN/CTE與統計核心；詳見DA_CAPSTONE_PLAN.md。RFM、歸因、DS/DE進階仍未發布。
+- **DA工作交付**：`#/course/da-capstone`，3階段不同seed的六表專案，下載資料自行寫SQL/Python、品質稽核、cohort/funnel、效果/CI、敏感度、memo與答辯；6題MCQ只測方法，不是實務交付評分。先備SQL JOIN/CTE與統計核心；詳見DA_CAPSTONE_PLAN.md。RFM、歸因與DE進階仍未發布。
+- **DS模型交付（新增）**：`#/course/ds-capstone`，3階段獨立seed詢價資料，實作as-of防洩漏、customer-disjoint時間切分、train-only preprocessing、validation成本／review budget鎖定、一次性final與六類診斷；6題MCQ不取代模型artifact、memo與答辯。詳見DS_CAPSTONE_PLAN.md及DS_CAPSTONE_VERIFICATION.md。
 
 - **獨立統計實務與面試**：統計基礎與推論 → 統計方法選擇 → 統計實務與面試，共 3 門／12 課／24 題。先備是平均與表格，不需先修 SQL。實驗室 `#/statistics-lab` 可改數據；Python 在本機重現，MCQ 不替代自由分析／口述。各課有計算、假設、限制、改條件與答案規準。完整分期見 [架構計畫](STATISTICS_LEARNING_PLAN.md)。
 - **統計後續（未發布）**：CUPED、cluster／ratio metrics、bootstrap、序貫設計、不劣／等效、logistic、校準與clustering；不能把這份規劃當已開放的執行功能。
-- **統計雙入口與角色分支**：已發布12課同一CTA合格詢價專案，保留基本概念／符號供查閱，再以MAIN與明確獨立旁支推導到上線備忘錄。DA後續交漏斗／cohort／RFM與歸因對照，DS後續交防洩漏的預測驗證與模型比較，DE後續交抽樣／漂移／異常調查runbook；這些進階產物仍未發布，不因提及模型而宣稱lab能跑。
+- **統計雙入口與角色分支**：已發布12課同一CTA合格詢價專案，保留基本概念／符號供查閱，再以MAIN與明確獨立旁支推導到上線備忘錄。DA capstone與DS capstone皆用獨立模擬資料、不可併回MAIN；RFM、歸因與DE抽樣／漂移runbook仍未發布。
 
 - **SQL 入門**：Excel → SQL → SQL 實戰分析 → SQL 面試題庫
 - **行銷分析**：SQL 實戰分析 → BigQuery × GA4 → Looker Studio → Growth Analytics

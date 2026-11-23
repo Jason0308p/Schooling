@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "contract_version": 2,
+  "mode": "worked",
+  "seed": 18417,
+  "freeze_day": 120,
+  "label_horizon_days": 14,
+  "reporting_lag_days": 3,
+  "raw_rows": 3355,
+  "customers": 3020
+}

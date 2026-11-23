@@ -4,6 +4,7 @@
  * 沒有 load 的項目會顯示為「即將推出」。
  */
 export const catalog = [
+  { id:'ds-capstone',title:'DS 工作實戰：新詢價會成為合格商機嗎？',level:'實務 → 獨立交付',tags:['DS專案','機器學習','模型評估'],blurb:'三份獨立CSV專案：封住時間與entity洩漏，以成本和review budget鎖定模型／門檻，再一次評final。',load:()=>import('./courses/ds-capstone/course.js') },
   { id:'da-capstone',title:'DA 工作實戰：到達頁改版是否值得上線',level:'實務 → 獨立交付',tags:['統計','DA專案','資料品質'],blurb:'六張原始CSV、SQL/Python、三階段不同資料，交付一頁決策與面試答辯；不是MCQ代替實作。',load:()=>import('./courses/da-capstone/course.js') },
   { id: 'statistics-foundations', title: '統計基礎與推論：從資料變異到檢定力', level: '複習 → 實務', tags: ['統計', '推論', '檢定力'], blurb: '用數字重建抽樣、SE、CI、p值與MDE，含固定運算實驗室。', load: () => import('./courses/statistics-foundations/course.js') },
   { id: 'statistics-methods', title: '統計方法選擇：比較、回歸與診斷', level: '複習 → 實務', tags: ['統計', '方法選擇', '回歸'], blurb: '實算Welch、配對、比例、ANOVA與回歸，說出假設與限制。', load: () => import('./courses/statistics-methods/course.js') },

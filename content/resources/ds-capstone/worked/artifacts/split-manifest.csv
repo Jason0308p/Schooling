@@ -1,0 +1,4 @@
+split,rows,customers,positives,min_day,max_day
+test,723,650,123,90,103
+train,1666,1500,357,0,69
+validation,722,650,146,70,89

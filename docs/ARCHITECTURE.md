@@ -124,6 +124,10 @@
 
 `da-capstone` is a `dataset: null` course (dac IDs) in catalog and shared learning path, with its own DA專案 home filter. It does not initialize or replace the browser SQL dataset. Its six-table relational data are independent of statistics MAIN. Three deterministic ZIP packages live under `content/resources/da-capstone/`; Python creates a local SQLite database and provides opt-in reference analysis/objective checks. Student SQL/Python and free reasoning remain offline/manual submissions; there is no upload, arbitrary browser Python execution, backend, or automatic reasoning grade. Lesson completion explicitly means MCQ method checkpoints, not capstone mastery. Plans/acceptance are in DA_CAPSTONE_PLAN.md; real verification in DA_CAPSTONE_VERIFICATION.md.
 
+## DS capstone offline artifact boundary
+
+`ds-capstone` is a separate `dataset: null` course using immutable `dsc-*` progress IDs, a dedicated DS home filter and the shared learning-path mechanism. Its three deterministic single-CSV packages live under `content/resources/ds-capstone/` and execute only on the learner's machine through pinned PEP 723 dependencies. The browser never fits or serves a model and does not load sql.js for this course. Raw outcome/post-label traps remain in the CSV for audit practice, while the executable pipeline selects input columns through an explicit as-of allowlist. Objective JSON checks cannot grade rationale, fairness claims, memo or interview defense; there is no upload/backend/code runner. Architecture and verified acceptance are in DS_CAPSTONE_PLAN.md and DS_CAPSTONE_VERIFICATION.md.
+
 ## 擴充點
 
 | 想做的事 | 改哪裡 | 需要改程式嗎 |

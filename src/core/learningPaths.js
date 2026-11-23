@@ -3,6 +3,7 @@
  * 只處理課程順序與統計，不存取 DOM 或瀏覽器 API。
  */
 export const LEARNING_PATHS = [
+  {id:'ds-job-practical',title:'DS 模型交付路徑',audience:'已會Python、統計與SQL，準備DS/ML工作者',hours:'約 9 小時實作',outcome:'從as-of資料與防洩漏切分，到成本／review budget選型、一次性final與模型答辯。',courses:['statistics-foundations','statistics-methods','statistics-practice','ds-capstone']},
   {id:'da-job-practical',title:'DA 工作交付路徑',audience:'已會SQL與推論、準備分析工作或面試者',hours:'約 7 小時實作',outcome:'從六張原始表到品質稽核、SQL/Python、決策備忘錄與面試防守；三份不同資料。',courses:['statistics-foundations','statistics-methods','statistics-practice','da-capstone']},
   { id: 'statistics-practical', title: '統計實務與面試路徑', audience: '曾學過統計的分析者、產品／數據面試準備者', hours: '約 10 小時＋重算練習', outcome: '從抽樣推論、方法選擇到可信的實驗與決策；固定運算 lab 可直接改數據。', courses: ['statistics-foundations', 'statistics-methods', 'statistics-practice'], labHref: '#/statistics-lab' },
   { id: 'sql-analyst', title: 'SQL 分析師路徑', audience: 'Excel 使用者、數據分析初學者', hours: '約 20 小時', outcome: '從試算表思維走到能獨立完成 SQL 分析與面試題。', courses: ['excel-to-sql', 'sql-foundations', 'sql-interview'] },

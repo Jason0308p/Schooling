@@ -7,6 +7,7 @@ import { LEARNING_PATHS } from '../../core/learningPaths.js';
 
 const FILTERS = [
   { key: 'all', label: '全部' },
+  { key: 'ds', label: 'DS 專案', match: c => c.id === 'ds-capstone' },
   { key: 'da', label: 'DA 專案', match: c => c.id === 'da-capstone' },
   { key: 'statistics', label: '統計實務', match: c => c.id.startsWith('statistics-') },
   { key: 'sql', label: 'SQL 分析', match: c => c.id === 'sql-interview' || c.tags?.some(t => ['SQL', 'BigQuery', 'GA4', '資料分析'].includes(t)) },

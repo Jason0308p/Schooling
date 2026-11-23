@@ -2,6 +2,12 @@
 
 This file records durable decisions that future human and AI contributors need to understand. It is not a task log. Add an entry only when a decision changes architecture, content conventions, validation, deployment, or agent workflow.
 
+## 2026-11-23 — Offline DS model delivery with locked final evaluation
+
+- Decision: Publish independent `ds-capstone` with three seeded CSV ZIPs (worked/guided/challenge), unique `dsc` IDs, `dataset: null`, a dedicated DS filter and a statistics-to-DS path. The package is observational prediction and remains separate from statistics MAIN and DA randomized analysis.
+- Decision: Prediction-time feature selection is an allowlist; label maturation is 14 days plus 3-day reporting lag. Chronological splits must also be customer-disjoint; preprocessing fits train only. Model and threshold are chosen on validation under explicit cost and review budget, then frozen before one final-heldout evaluation.
+- Decision: Distinguish input perturbation, feature-drop retraining, locked heldout permutation, development seed stability, temporal drift and threshold/cost sensitivity. None is presented as a causal intervention. Objective checker grades artifacts only; memo and interview remain human-reviewed. No browser/backend model execution or secure-exam claim was added. Details are in DS_CAPSTONE_PLAN.md and DS_CAPSTONE_VERIFICATION.md.
+
 ## Entry format
 
 ```markdown
