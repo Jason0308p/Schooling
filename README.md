@@ -3,7 +3,7 @@
 Schooling 是一個以真實工作情境為核心的免費互動學習平台。SQL 課程透過 sql.js 在瀏覽器內執行 SQLite，非 SQL 課程使用互動式選擇題；不需要後端、Docker 或外部資料庫。
 
 - 線上網站：`https://schooling.jason0308p.workers.dev`
-- 目前規模：16 門課、125 課、320 題、204 個可執行 SQL 課文範例（另有 12 課統計數值案例）
+- 目前規模：17 門課、128 課、326 題、204 個可執行 SQL 課文範例（另有 12 課統計數值案例）
 - 課程領域：獨立統計實務與面試、SQL、GA4、Looker Studio、產品數據、PRD、AI 工作術、資料結構與演算法面試
 - 學習功能：SQL 即時批改、MCQ 即時回饋、錯題複習、學習進度與完課證書
 
@@ -37,7 +37,7 @@ Schooling/
 │  └─ vendor/            第三方套件（sql.js、CodeMirror，已下載到本地）
 ├─ content/              課程內容（跟程式完全分開）
 │  ├─ catalog.js         課程目錄
-│  ├─ courses/           16 門課程的設定、單元、課文與題目
+│  ├─ courses/           17 門課程的設定、單元、課文與題目
 │  ├─ resources/statistics/ 固定教學 CSV、可下載 Python 及獨立驗算結果
 │  └─ datasets/          電商與 App 產品模擬資料集
 └─ tools/
@@ -83,6 +83,16 @@ uv run --python 3.13 content/resources/statistics/examples.py
 ```
 
 需安裝 uv；依賴首次執行由 uv 安裝，不影響網站啟動。數值與瀏覽器驗證、精確 review 路由見 `docs/STATISTICS_VERIFICATION.md`。
+
+## DA 工作實戰（已實作，本機 review）
+
+首頁「DA 專案」→ `#/course/da-capstone`：到達頁改版是否值得上線，示範→引導→獨立挑戰，三份不同seed、每份六張CSV（2400 users）。下載ZIP含SQLite schema/import、reference SQL、PEP723 Python、資料字典、八項交付、報告/JSON模板及人工rubric；不是MCQ代替獨立分析。主案例與統計MAIN是不同模擬資料，不能合併。網站仍dataset:null／純靜態；Python本機執行，首次uv依賴需網路。客觀checker不評自由推理，公開reference不是安全考試。
+
+```bash
+uv run --python 3.13 tools/check-da-capstone.py
+```
+
+架構見`docs/DA_CAPSTONE_PLAN.md`，驗證、下載包列數與精確review路由見`docs/DA_CAPSTONE_VERIFICATION.md`。DS建模、歸因與RFM仍未發布。
 
 ## 學習進度存在哪
 

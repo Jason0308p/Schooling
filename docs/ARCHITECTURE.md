@@ -120,6 +120,10 @@
 
 教學內容現在使用同一CTA合格詢價專案，單一Markdown內保留「觀念查閱／複習」與「案例完整推導」兩個入口，不新增路由或複製課程。MAIN與獨立旁支的資料契約見 `content/resources/statistics/case-contract.md`；設計改變才換方法，不把配對／ANOVA／OLS／SRM故障資料併回主試驗。原fixtures保留，新增數值鎖在 `case-results.json`，`examples.py --check-fixtures` 同時核對；`tools/check-statistics-snippets.py` 直接執行12課實際Python fences。共同核心後的DA／DS／DE分支仍是學習計畫，不是lab新運算。
 
+## DA capstone offline artifact boundary
+
+`da-capstone` is a `dataset: null` course (dac IDs) in catalog and shared learning path, with its own DA專案 home filter. It does not initialize or replace the browser SQL dataset. Its six-table relational data are independent of statistics MAIN. Three deterministic ZIP packages live under `content/resources/da-capstone/`; Python creates a local SQLite database and provides opt-in reference analysis/objective checks. Student SQL/Python and free reasoning remain offline/manual submissions; there is no upload, arbitrary browser Python execution, backend, or automatic reasoning grade. Lesson completion explicitly means MCQ method checkpoints, not capstone mastery. Plans/acceptance are in DA_CAPSTONE_PLAN.md; real verification in DA_CAPSTONE_VERIFICATION.md.
+
 ## 擴充點
 
 | 想做的事 | 改哪裡 | 需要改程式嗎 |

@@ -1,8 +1,10 @@
 # Schooling 課程版圖
 
-Schooling 以「工作中能直接使用」為課程設計原則。目前共有 **16 門課、125 課、320 題、204 個可執行 SQL 課文範例**，另有 12 課固定統計數值案例。
+Schooling 以「工作中能直接使用」為課程設計原則。目前共有 **17 門課、128 課、326 題、204 個可執行 SQL 課文範例**，另有 12 課固定統計數值案例。
 
 ## 建議學習路徑
+
+- **DA工作交付（新增）**：`#/course/da-capstone`，3階段不同seed的六表專案，下載資料自行寫SQL/Python、品質稽核、cohort/funnel、效果/CI、敏感度、memo與答辯；6題MCQ只測方法，不是實務交付評分。先備SQL JOIN/CTE與統計核心；詳見DA_CAPSTONE_PLAN.md。RFM、歸因、DS/DE進階仍未發布。
 
 - **獨立統計實務與面試**：統計基礎與推論 → 統計方法選擇 → 統計實務與面試，共 3 門／12 課／24 題。先備是平均與表格，不需先修 SQL。實驗室 `#/statistics-lab` 可改數據；Python 在本機重現，MCQ 不替代自由分析／口述。各課有計算、假設、限制、改條件與答案規準。完整分期見 [架構計畫](STATISTICS_LEARNING_PLAN.md)。
 - **統計後續（未發布）**：CUPED、cluster／ratio metrics、bootstrap、序貫設計、不劣／等效、logistic、校準與clustering；不能把這份規劃當已開放的執行功能。

@@ -1,5 +1,7 @@
 # 統計課：驗證與本機 review
 
+2026-11-23後續：新增獨立DA capstone，原12課統計與所有ID不變；全站現為17門、128課、326題、204 SQL範例。以下125課/320題與33tests是統計修正當時紀錄；最新DA與全站驗證請見DA_CAPSTONE_VERIFICATION.md，不把舊歷史數字當當前規模。
+
 ## 本輪教學修正（目前狀態）
 
 12課已改為同一模擬CTA合格詢價專案，保留基本概念／符號供獨立查閱，再深入推導MAIN與明確獨立旁支。24題已改為案例推理，所有發布ID不變。起點 `#/learn/statistics-foundations/stf-u01-l01`、末課備忘錄 `#/learn/statistics-practice/stp-u01-l04`，既有下表路由全部保留。

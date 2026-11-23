@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "generator": "tools/generate-da-capstone.py",
+  "version": 1,
+  "seed": 2951,
+  "mode": "guided",
+  "rows": {
+    "users": 2400,
+    "assignments": 2407,
+    "exposures": 2254,
+    "events": 2335,
+    "inquiries": 766,
+    "orders": 345
+  }
+}

@@ -12,6 +12,14 @@ This file records durable decisions that future human and AI contributors need t
 - Affected areas: Files or workflows that must follow it.
 ```
 
+## 2026-11-23 — Offline DA work samples rather than MCQ-only practical claims
+
+- Decision: Add independent `da-capstone` with three seeded six-table packages (worked/guided/challenge), separate from statistics MAIN. Write architecture and acceptance before content. Preserve all existing IDs and fixed statistics lab operations.
+- Decision: Keep course `dataset: null`; SQL/Python execute locally through downloadable CSV/schema/import/reference artifacts, never an arbitrary execution backend. Add a DA home filter/path while preserving SQL engine lazy loading. MCQ completion is explicitly method-checkpoint progress, not capstone mastery; objective JSON checker cannot grade assumptions, memo or defense.
+- Decision: Reference analysis enforces eligible first assignment, mature half-open windows, per-user results and deduplicated paid-order aggregation. Check SRM on all eligible assignments observed by freeze; do not filter to exposed/clicked people. Missing-outcome bounds and time/cohort sensitivities accompany approximate CI and descriptive guardrails; integrity failures block causal launch claims.
+- Decision: Rebuild deterministic ZIPs after source changes; verify extracted scripts/import/checker, reconstruct independently from CSV sets and SciPy/statsmodels, execute actual lesson fences, test window/review/maturity boundaries, and exercise native downloads on desktop/mobile. Lock worked fixtures instead of regenerating them to hide regression. Commit SQLite input transactions before backup and bound test subprocesses.
+- Scope: This is one DA work sample with eight deliverables and human rubric, not DS modeling, RFM, attribution or DE infrastructure. Static reference logic is public and not secure examination material. No protected instruction edits, GA/GTM changes, push or deploy; verification details live in DA_CAPSTONE_VERIFICATION.md.
+
 ## 2026-11-20 — Layered statistics pedagogy with one running project
 
 - Decision: Keep standalone definitions and symbols plus sequential deep derivations in the same lesson source. Use one synthetic CTA qualified-inquiry decision case across the 12 published lessons, not an unrelated example per term.

@@ -1,0 +1,198 @@
+{
+  "settings": {
+    "freeze": 35,
+    "window": 7,
+    "exclude_before": 0
+  },
+  "audit": {
+    "users": {
+      "rows": 2400,
+      "duplicate_ids": 0,
+      "conflicting_ids": 0
+    },
+    "assignments": {
+      "rows": 2407,
+      "duplicate_ids": 7,
+      "conflicting_ids": 0,
+      "orphan_rows": 0
+    },
+    "exposures": {
+      "rows": 2269,
+      "duplicate_ids": 7,
+      "conflicting_ids": 0,
+      "orphan_rows": 0
+    },
+    "events": {
+      "rows": 2429,
+      "duplicate_ids": 7,
+      "conflicting_ids": 0,
+      "orphan_rows": 0
+    },
+    "inquiries": {
+      "rows": 738,
+      "duplicate_ids": 7,
+      "conflicting_ids": 0,
+      "orphan_rows": 0
+    },
+    "orders": {
+      "rows": 287,
+      "duplicate_ids": 7,
+      "conflicting_ids": 0,
+      "orphan_rows": 0
+    },
+    "conflicting_users": 0,
+    "missing_device": 589,
+    "pre_assignment_events": 51,
+    "naive_join_rows": 1200,
+    "late_inquiries": 45,
+    "missing_status": 15,
+    "eligible_first": [
+      {
+        "variant": "A",
+        "eligible": 1164,
+        "immature": 254
+      },
+      {
+        "variant": "B",
+        "eligible": 1159,
+        "immature": 243
+      }
+    ]
+  },
+  "groups": [
+    {
+      "variant": "A",
+      "n": 910,
+      "qualified": 103,
+      "errors": 16,
+      "clicked": 361,
+      "exposed": 870,
+      "unknown": 6
+    },
+    {
+      "variant": "B",
+      "n": 916,
+      "qualified": 147,
+      "errors": 59,
+      "clicked": 517,
+      "exposed": 862,
+      "unknown": 7
+    }
+  ],
+  "difference": 0.04729353615816499,
+  "ci95": [
+    0.015849455677278114,
+    0.07873761663905188
+  ],
+  "z": 2.9394934466025555,
+  "p": 0.003287492227552559,
+  "srm_p": 0.9173758425202683,
+  "guardrail_difference": 0.04682806276692739,
+  "missing_bounds": [
+    0.040700129564758394,
+    0.054935457555544895
+  ],
+  "sparse_warning": false,
+  "fisher_p": 0.003407573917867151,
+  "decision": "pause_guardrail",
+  "segments": [
+    {
+      "device": "desktop",
+      "variant": "A",
+      "n": 219,
+      "qualified": 24
+    },
+    {
+      "device": "desktop",
+      "variant": "B",
+      "n": 240,
+      "qualified": 43
+    },
+    {
+      "device": "mobile",
+      "variant": "A",
+      "n": 459,
+      "qualified": 50
+    },
+    {
+      "device": "mobile",
+      "variant": "B",
+      "n": 465,
+      "qualified": 76
+    },
+    {
+      "device": "unknown",
+      "variant": "A",
+      "n": 232,
+      "qualified": 29
+    },
+    {
+      "device": "unknown",
+      "variant": "B",
+      "n": 211,
+      "qualified": 28
+    }
+  ],
+  "cohorts": [
+    {
+      "week": 0,
+      "variant": "A",
+      "n": 247,
+      "qualified": 29
+    },
+    {
+      "week": 0,
+      "variant": "B",
+      "n": 242,
+      "qualified": 36
+    },
+    {
+      "week": 1,
+      "variant": "A",
+      "n": 234,
+      "qualified": 31
+    },
+    {
+      "week": 1,
+      "variant": "B",
+      "n": 254,
+      "qualified": 33
+    },
+    {
+      "week": 2,
+      "variant": "A",
+      "n": 243,
+      "qualified": 25
+    },
+    {
+      "week": 2,
+      "variant": "B",
+      "n": 218,
+      "qualified": 43
+    },
+    {
+      "week": 3,
+      "variant": "A",
+      "n": 186,
+      "qualified": 18
+    },
+    {
+      "week": 3,
+      "variant": "B",
+      "n": 202,
+      "qualified": 35
+    }
+  ],
+  "orders14": [
+    {
+      "variant": "A",
+      "n": 688,
+      "revenue": 10140.0
+    },
+    {
+      "variant": "B",
+      "n": 683,
+      "revenue": 12386.0
+    }
+  ]
+}

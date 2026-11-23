@@ -31,7 +31,7 @@ export async function renderLesson(app, { courseId, lessonId }) {
   const paintSidebar = () => sidebar.replaceChildren(...sidebarContent(app, course, lesson.id));
   paintSidebar();
 
-  const article = h('article', { class: `prose lesson-article${course.id.startsWith('statistics-') ? ' statistics-prose' : ''}` },
+  const article = h('article', { class: `prose lesson-article${course.id.startsWith('statistics-') || course.id === 'da-capstone' ? ' statistics-prose' : ''}` },
     h('div', { class: 'skeleton' },
       h('div', { class: 'skeleton-block skeleton-title' }),
       h('div', { class: 'skeleton-block skeleton-line wide' }),
@@ -45,16 +45,17 @@ export async function renderLesson(app, { courseId, lessonId }) {
   const paintCompletion = () => {
     const done = app.progress.isLessonDone(course.id, lesson);
     completion.replaceChildren();
+    if (course.id === 'da-capstone') completion.append(h('p', {class:'muted'}, '此進度僅記錄站內方法檢查；專案交付仍需人工 rubric 審查SQL、報告與答辯，不代表實務能力認證。'));
     if (!done) {
       const solved = exercises.filter((e) => app.progress.ex(e.id)?.status === 'solved').length;
-      completion.append(h('p', { class: 'muted' }, `完成本課 ${exercises.length} 題練習即可結業本課（目前 ${solved} / ${exercises.length}）。`));
+      completion.append(h('p', { class: 'muted' }, course.id === 'da-capstone' ? `方法檢查 ${solved} / ${exercises.length}；請另完成下載包的八項交付。` : `完成本課 ${exercises.length} 題練習即可結業本課（目前 ${solved} / ${exercises.length}）。`));
       return;
     }
     app.progress.completeLesson(course.id, lesson.id);
     completion.append(h('div', { class: 'completion-card card' },
       h('div', { class: 'completion-icon' }, icon('check')),
       h('div', {},
-        h('h3', {}, '本課完成！'),
+        h('h3', {}, course.id === 'da-capstone' ? '站內方法檢查完成（非專案合格）' : '本課完成！'),
         h('p', { class: 'muted' }, next ? `下一課：${next.lesson.title}` : '你已完成目前開放的所有課程，新單元陸續推出中。')),
       next && h('a', { class: 'btn btn-primary', href: `#/learn/${course.id}/${next.lesson.id}` }, '下一課', icon('right'))));
   };
