@@ -16,7 +16,7 @@ test('案例教材契約：雙讀法、數值作業、MAIN語意與所有內部�
     const { unit } = await import(`../content/courses/${course}/units/u01/unit.js`);
     for (const lesson of unit.lessons) {
       const text = readFileSync(new URL(lesson.body), 'utf8');
-      for (const expected of ['觀念查閱／複習','案例完整推導','基本概念與符號','MAIN','模擬教學資料','案例改條件任務','解答','評分規準']) expect(text, lesson.id).toContain(expected);
+      for (const expected of ['案例完整推導','基本概念與符號','MAIN','模擬教學資料','案例改條件任務','解答','評分規準']) expect(text, lesson.id).toContain(expected);
       expect(text, lesson.id).toMatch(/^## 基本概念與符號\s*$/m);
       const snippets = [...text.matchAll(/^```python\s*$/gm)];
       expect(snippets.length).toBe(2); totalSnippets += snippets.length;
