@@ -3,7 +3,7 @@
 Schooling 是一個以真實工作情境為核心的免費互動學習平台。SQL 課程透過 sql.js 在瀏覽器內執行 SQLite，非 SQL 課程使用互動式選擇題；不需要後端、Docker 或外部資料庫。
 
 - 線上網站：`https://schooling.jason0308p.workers.dev`
-- 目前規模：18 門課、131 課、332 題、204 個可執行 SQL 課文範例（另有 12 課統計數值案例）
+- 目前規模：19 門課、139 課、348 題、204 個可執行 SQL 課文範例（另有 12 課統計數值案例）
 - 課程領域：獨立統計實務與面試、SQL、GA4、Looker Studio、產品數據、PRD、AI 工作術、資料結構與演算法面試
 - 學習功能：SQL 即時批改、MCQ 即時回饋、錯題複習、學習進度與完課證書
 
@@ -37,7 +37,7 @@ Schooling/
 │  └─ vendor/            第三方套件（sql.js、CodeMirror，已下載到本地）
 ├─ content/              課程內容（跟程式完全分開）
 │  ├─ catalog.js         課程目錄
-│  ├─ courses/           18 門課程的設定、單元、課文與題目
+│  ├─ courses/           19 門課程的設定、單元、課文與題目
 │  ├─ resources/statistics/ 固定教學 CSV、可下載 Python 及獨立驗算結果
 │  └─ datasets/          電商與 App 產品模擬資料集
 └─ tools/

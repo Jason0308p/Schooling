@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 140" width="440" height="140">
+  <style>
+    text { font-family: -apple-system, sans-serif; fill: #e8e8ea; }
+    .letter { font-size: 22px; font-weight: 700; fill: #6ea8ff; }
+    .name { font-size: 10px; fill: #8a8a94; }
+    .box { fill: none; stroke: #3a3a42; stroke-width: 1.2; }
+  </style>
+  <g>
+    <rect x="10" y="10" width="76" height="60" rx="8" class="box"/>
+    <text x="48" y="48" class="letter" text-anchor="middle">S</text>
+    <text x="48" y="90" class="name" text-anchor="middle">Single</text>
+    <text x="48" y="102" class="name" text-anchor="middle">Responsibility</text>
+  </g>
+  <g>
+    <rect x="97" y="10" width="76" height="60" rx="8" class="box"/>
+    <text x="135" y="48" class="letter" text-anchor="middle">O</text>
+    <text x="135" y="90" class="name" text-anchor="middle">Open-Closed</text>
+  </g>
+  <g>
+    <rect x="184" y="10" width="76" height="60" rx="8" class="box"/>
+    <text x="222" y="48" class="letter" text-anchor="middle">L</text>
+    <text x="222" y="90" class="name" text-anchor="middle">Liskov</text>
+    <text x="222" y="102" class="name" text-anchor="middle">Substitution</text>
+  </g>
+  <g>
+    <rect x="271" y="10" width="76" height="60" rx="8" class="box"/>
+    <text x="309" y="48" class="letter" text-anchor="middle">I</text>
+    <text x="309" y="90" class="name" text-anchor="middle">Interface</text>
+    <text x="309" y="102" class="name" text-anchor="middle">Segregation</text>
+  </g>
+  <g>
+    <rect x="358" y="10" width="76" height="60" rx="8" class="box"/>
+    <text x="396" y="48" class="letter" text-anchor="middle">D</text>
+    <text x="396" y="90" class="name" text-anchor="middle">Dependency</text>
+    <text x="396" y="102" class="name" text-anchor="middle">Inversion</text>
+  </g>
+</svg>

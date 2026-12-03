@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200">
+  <style>
+    text { font-family: -apple-system, sans-serif; fill: #e8e8ea; }
+    .label { font-size: 13px; font-weight: 600; }
+    .method { font-size: 11px; fill: #c8c8ce; }
+    .box { fill: none; stroke: #6ea8ff; stroke-width: 1.5; }
+    .box-child { fill: none; stroke: #ff9f6e; stroke-width: 1.5; }
+  </style>
+  <rect x="120" y="14" width="160" height="58" rx="6" class="box"/>
+  <text x="200" y="32" class="label" text-anchor="middle">Shape（抽象基礎類別）</text>
+  <text x="200" y="50" class="method" text-anchor="middle">area()</text>
+  <text x="200" y="65" class="method" text-anchor="middle">describe()</text>
+
+  <line x1="200" y1="72" x2="90" y2="120" stroke="#8a8a94" stroke-width="1.2"/>
+  <line x1="200" y1="72" x2="310" y2="120" stroke="#8a8a94" stroke-width="1.2"/>
+
+  <rect x="20" y="120" width="140" height="56" rx="6" class="box-child"/>
+  <text x="90" y="140" class="label" text-anchor="middle">Circle</text>
+  <text x="90" y="158" class="method" text-anchor="middle">覆寫 area()：πr²</text>
+
+  <rect x="240" y="120" width="140" height="56" rx="6" class="box-child"/>
+  <text x="310" y="140" class="label" text-anchor="middle">Rectangle</text>
+  <text x="310" y="158" class="method" text-anchor="middle">覆寫 area()：w×h</text>
+</svg>

@@ -12,13 +12,13 @@ function watchErrors(page) {
   return errors;
 }
 
-test('首頁：顯示 18 張課程卡、不載入 SQL 引擎', async ({ page }) => {
+test('首頁：顯示 19 張課程卡、不載入 SQL 引擎', async ({ page }) => {
   const errors = watchErrors(page);
   const sqlRequests = [];
   page.on('request', (r) => { if (/sql-wasm/.test(r.url())) sqlRequests.push(r.url()); });
 
   await page.goto('/');
-  await expect(page.locator('.catalog-card')).toHaveCount(18);
+  await expect(page.locator('.catalog-card')).toHaveCount(19);
   expect(sqlRequests).toEqual([]);
   expect(errors).toEqual([]);
 });

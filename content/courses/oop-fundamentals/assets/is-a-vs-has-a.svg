@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <style>
+    text { font-family: -apple-system, sans-serif; fill: #e8e8ea; }
+    .title { font-size: 14px; font-weight: 600; }
+    .label { font-size: 12px; fill: #c8c8ce; }
+    .dim { font-size: 11px; fill: #8a8a94; }
+    .box-a { fill: none; stroke: #6ea8ff; stroke-width: 1.5; }
+    .box-b { fill: none; stroke: #ff9f6e; stroke-width: 1.5; }
+  </style>
+  <text x="20" y="24" class="title" fill="#6ea8ff">is-a（繼承）</text>
+  <rect x="30" y="100" width="120" height="36" rx="6" class="box-a"/>
+  <text x="90" y="123" class="label" text-anchor="middle">Car</text>
+  <rect x="30" y="40" width="120" height="36" rx="6" class="box-a"/>
+  <text x="90" y="63" class="label" text-anchor="middle">SportsCar</text>
+  <line x1="90" y1="76" x2="90" y2="100" stroke="#6ea8ff" stroke-width="1.5" marker-end="url(#tri)"/>
+  <defs>
+    <marker id="tri" markerWidth="10" markerHeight="10" refX="5" refY="9" orient="auto">
+      <path d="M0,0 L10,0 L5,9 Z" fill="none" stroke="#6ea8ff" stroke-width="1.2"/>
+    </marker>
+    <marker id="dot" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <circle cx="4" cy="4" r="3" fill="#ff9f6e"/>
+    </marker>
+  </defs>
+  <text x="90" y="156" class="dim" text-anchor="middle">SportsCar 是一種 Car</text>
+
+  <line x1="200" y1="0" x2="200" y2="220" stroke="#3a3a42" stroke-width="1"/>
+
+  <text x="220" y="24" class="title" fill="#ff9f6e">has-a（組合）</text>
+  <rect x="220" y="50" width="160" height="90" rx="6" class="box-b"/>
+  <text x="235" y="68" class="label">Car</text>
+  <rect x="245" y="85" width="110" height="34" rx="6" class="box-b"/>
+  <text x="300" y="106" class="label" text-anchor="middle">Engine</text>
+  <text x="300" y="156" class="dim" text-anchor="middle">Car 有一個 Engine</text>
+</svg>

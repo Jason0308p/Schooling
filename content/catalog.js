@@ -89,6 +89,14 @@ export const catalog = [
     load: () => import('./courses/prompt-engineering/course.js'),
   },
   {
+    id: 'oop-fundamentals',
+    title: '物件導向程式設計：從類別到實務設計原則',
+    level: '入門 → 進階',
+    tags: ['OOP', '物件導向', 'SOLID', '面試', 'JavaScript'],
+    blurb: '用 JavaScript 練封裝、繼承、多型、組合優於繼承跟 SOLID 五原則，附面試追問與設計模式入門。',
+    load: () => import('./courses/oop-fundamentals/course.js'),
+  },
+  {
     id: 'data-structures',
     title: '資料結構基礎：從陣列到圖',
     level: '入門',
