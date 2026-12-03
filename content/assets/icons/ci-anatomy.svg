@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" width="420" height="150">
+  <style>
+    text { font-family: -apple-system, sans-serif; fill: #e8e8ea; }
+    .dim { fill: #8a8a94; font-size: 12px; }
+    .line { stroke: #6ea8ff; stroke-width: 3; }
+    .pt { fill: #ff8a65; }
+  </style>
+  <rect width="420" height="150" fill="#1a1b22" rx="8"/>
+  <text x="20" y="26" font-size="14" font-weight="700">信賴區間 = 點估計值 ± 誤差邊際</text>
+  <line class="line" x1="60" y1="90" x2="360" y2="90"/>
+  <line x1="60" y1="78" x2="60" y2="102" stroke="#6ea8ff" stroke-width="3"/>
+  <line x1="360" y1="78" x2="360" y2="102" stroke="#6ea8ff" stroke-width="3"/>
+  <circle class="pt" cx="210" cy="90" r="6"/>
+  <text x="195" y="75" class="dim">點估計值</text>
+  <text x="45" y="118" class="dim">下界</text>
+  <text x="345" y="118" class="dim">上界</text>
+  <text x="130" y="140" class="dim">誤差邊際 = 臨界值 c × SE（區間寬度由 SE 跟信心水準決定）</text>
+</svg>

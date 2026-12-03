@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" width="400" height="160">
+  <style>
+    text { font-family: -apple-system, sans-serif; fill: #e8e8ea; }
+    .dim { fill: #8a8a94; font-size: 12px; }
+    .dot { fill: #6ea8ff; }
+  </style>
+  <rect width="400" height="160" fill="#1a1b22" rx="8"/>
+  <text x="20" y="28" font-size="14" font-weight="700">SD（個體分散）vs SE（估計量波動）</text>
+  <!-- SD: scattered dots -->
+  <text x="20" y="55" class="dim">SD：同一群人彼此差多少</text>
+  <circle class="dot" cx="40" cy="90" r="5"/>
+  <circle class="dot" cx="70" cy="70" r="5"/>
+  <circle class="dot" cx="100" cy="105" r="5"/>
+  <circle class="dot" cx="130" cy="60" r="5"/>
+  <circle class="dot" cx="160" cy="95" r="5"/>
+  <!-- SE: tight cluster of means -->
+  <text x="220" y="55" class="dim">SE：重複抽樣，平均值晃多少</text>
+  <circle class="dot" cx="250" cy="85" r="5" opacity="0.9"/>
+  <circle class="dot" cx="256" cy="80" r="5" opacity="0.9"/>
+  <circle class="dot" cx="248" cy="78" r="5" opacity="0.9"/>
+  <circle class="dot" cx="253" cy="88" r="5" opacity="0.9"/>
+  <circle class="dot" cx="245" cy="83" r="5" opacity="0.9"/>
+</svg>

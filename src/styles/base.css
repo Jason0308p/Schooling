@@ -96,6 +96,19 @@ pre.code {
 .md-table tr:last-child td { border-bottom: 0; }
 .md-table code { font-size: 0.85em; }
 
+/* 課文分段線 */
+.prose hr { border: none; border-top: 1px solid var(--line); margin: 24px 0; }
+
+/* 課文插圖：小圖示補充說明用，不是滿版大圖 */
+.md-inline-img {
+  max-width: 100%;
+  max-height: 220px;
+  display: block;
+  margin: 12px auto;
+  border-radius: var(--radius-sm);
+}
+p > .md-inline-img:only-child { margin: 16px auto; }
+
 /* 提示框 */
 .callout {
   border: 1px solid var(--line);

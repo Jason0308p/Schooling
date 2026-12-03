@@ -16,6 +16,7 @@ function inline(s) {
   out = out
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" class="md-inline-img">`)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
       const ext = /^https?:/.test(u);
       return `<a href="${u}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`;
@@ -37,7 +38,7 @@ export function renderMarkdown(src) {
   let i = 0;
   let runIdx = 0;
 
-  const isBlockStart = (l) => /^(#{2,4}\s|```|>|\s*[-*]\s|\s*\d+\.\s|\|)/.test(l);
+  const isBlockStart = (l) => /^(#{2,4}\s|```|>|\s*[-*]\s|\s*\d+\.\s|\||-{3,}\s*$|\*{3,}\s*$)/.test(l);
 
   while (i < lines.length) {
     const line = lines[i];
@@ -61,6 +62,8 @@ export function renderMarkdown(src) {
 
     const h = line.match(/^(#{2,4})\s+(.*)$/);
     if (h) { html.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); i++; continue; }
+
+    if (/^-{3,}\s*$/.test(line) || /^\*{3,}\s*$/.test(line)) { html.push('<hr>'); i++; continue; }
 
     if (line.startsWith('>')) {
       const block = [];
