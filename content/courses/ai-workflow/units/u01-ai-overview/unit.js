@@ -6,7 +6,7 @@ export const unit = {
   lessons: [
     {
       id: 'ai-u01-l01',
-      title: 'ChatGPT、Claude、Gemini — 各自的強項與使用時機',
+      title: 'ChatGPT、Claude、Gemini — 怎麼選，而不是比誰厲害',
       minutes: 25,
       objectives: [
         '分辨三大 AI 工具的定位與差異',
