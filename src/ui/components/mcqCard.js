@@ -41,7 +41,7 @@ export function mcqCard(app, { courseId, exercise: ex, index, onSolved }) {
     feedback.hidden = false;
     feedback.className = `mcq-feedback ${correct ? 'feedback-ok' : 'feedback-fail'}`;
     feedback.replaceChildren(
-      h('div', { class: 'feedback-title' }, correct ? icon('check') + ' 答對了！' : '✗ 答錯了，看看解說'),
+      h('div', { class: 'feedback-title' }, correct ? icon('check') : '✗', correct ? ' 答對了！' : ' 答錯了，看看解說'),
       h('div', { class: 'feedback-body prose', html: renderMarkdown(ex.explanation || '') })
     );
 
@@ -77,7 +77,7 @@ export function mcqCard(app, { courseId, exercise: ex, index, onSolved }) {
     feedback.hidden = false;
     feedback.className = 'mcq-feedback feedback-ok';
     feedback.replaceChildren(
-      h('div', { class: 'feedback-title' }, icon('check') + ' 已完成'),
+      h('div', { class: 'feedback-title' }, icon('check'), ' 已完成'),
       h('div', { class: 'feedback-body prose', html: renderMarkdown(ex.explanation || '') })
     );
   }
