@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" width="400" height="190">
+  <style>
+    text { font-family: -apple-system, sans-serif; fill: #e8e8ea; }
+    .title { font-size: 12px; font-weight: 600; }
+    .label { font-size: 11px; fill: #c8c8ce; }
+    .box { fill: none; stroke-width: 1.5; }
+  </style>
+  <text x="90" y="18" class="title" fill="#ff6e6e" text-anchor="middle">改壞：直接依賴</text>
+  <rect x="30" y="35" width="120" height="40" rx="6" class="box" stroke="#c8c8ce"/>
+  <text x="90" y="59" class="label" text-anchor="middle">OrderService</text>
+  <line x1="90" y1="75" x2="90" y2="100" stroke="#ff6e6e" stroke-width="1.5" marker-end="url(#tri2)"/>
+  <rect x="30" y="100" width="120" height="40" rx="6" class="box" stroke="#ff6e6e"/>
+  <text x="90" y="124" class="label" text-anchor="middle">MySQLDatabase</text>
+  <text x="90" y="160" class="label" text-anchor="middle">內部 new，換資料庫</text>
+  <text x="90" y="174" class="label" text-anchor="middle">要改 OrderService</text>
+
+  <defs>
+    <marker id="tri2" markerWidth="10" markerHeight="10" refX="5" refY="9" orient="auto">
+      <path d="M0,0 L10,0 L5,9 Z" fill="#ff6e6e"/>
+    </marker>
+  </defs>
+
+  <line x1="200" y1="0" x2="200" y2="190" stroke="#3a3a42" stroke-width="1"/>
+
+  <text x="310" y="18" class="title" fill="#6ea8ff" text-anchor="middle">改好：依賴注入</text>
+  <rect x="250" y="35" width="120" height="40" rx="6" class="box" stroke="#c8c8ce"/>
+  <text x="310" y="59" class="label" text-anchor="middle">OrderService</text>
+  <line x1="310" y1="75" x2="310" y2="100" stroke="#6ea8ff" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#tri3)"/>
+  <rect x="250" y="100" width="120" height="30" rx="6" class="box" stroke="#6ea8ff"/>
+  <text x="310" y="119" class="label" text-anchor="middle">抽象：有 save()</text>
+  <text x="270" y="155" class="label" text-anchor="middle">↙ 建構子傳入</text>
+  <text x="340" y="155" class="label" text-anchor="middle">↘</text>
+  <text x="310" y="174" class="label" text-anchor="middle">MySQLDatabase 或 FakeDatabase</text>
+
+  <defs>
+    <marker id="tri3" markerWidth="10" markerHeight="10" refX="5" refY="9" orient="auto">
+      <path d="M0,0 L10,0 L5,9 Z" fill="none" stroke="#6ea8ff" stroke-width="1.2"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" width="400" height="180">
+  <style>
+    text { font-family: -apple-system, sans-serif; fill: #e8e8ea; }
+    .title { font-size: 12px; font-weight: 600; fill: #6ea8ff; }
+    .field { font-size: 11px; fill: #c8c8ce; }
+    .inst { font-size: 11px; fill: #ff9f6e; }
+    .blueprint { fill: none; stroke: #6ea8ff; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .obj { fill: none; stroke: #ff9f6e; stroke-width: 1.5; }
+  </style>
+  <rect x="140" y="10" width="120" height="70" rx="6" class="blueprint"/>
+  <text x="200" y="28" class="title" text-anchor="middle">Product（藍圖）</text>
+  <text x="200" y="46" class="field" text-anchor="middle">name, price</text>
+  <text x="200" y="62" class="field" text-anchor="middle">discountedPrice()</text>
+
+  <line x1="170" y1="80" x2="90" y2="120" stroke="#8a8a94" stroke-width="1"/>
+  <line x1="230" y1="80" x2="310" y2="120" stroke="#8a8a94" stroke-width="1"/>
+
+  <rect x="20" y="120" width="140" height="50" rx="6" class="obj"/>
+  <text x="90" y="138" class="inst" text-anchor="middle">mug（實例）</text>
+  <text x="90" y="156" class="field" text-anchor="middle">name:馬克杯 price:299</text>
+
+  <rect x="240" y="120" width="140" height="50" rx="6" class="obj"/>
+  <text x="310" y="138" class="inst" text-anchor="middle">pen（實例）</text>
+  <text x="310" y="156" class="field" text-anchor="middle">name:鋼筆 price:1200</text>
+</svg>

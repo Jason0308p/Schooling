@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200">
+  <style>
+    text { font-family: -apple-system, sans-serif; fill: #e8e8ea; }
+    .title { font-size: 12px; font-weight: 600; }
+    .label { font-size: 11px; fill: #c8c8ce; }
+    .bad { fill: #ff6e6e; }
+    .good { fill: #6ea8ff; }
+    .wall { fill: none; stroke: #6ea8ff; stroke-width: 2; }
+  </style>
+  <text x="90" y="20" class="title bad" text-anchor="middle">沒有封裝</text>
+  <circle cx="90" cy="70" r="30" fill="none" stroke="#8a8a94" stroke-width="1.5"/>
+  <text x="90" y="65" class="label" text-anchor="middle">balance</text>
+  <text x="90" y="80" class="label" text-anchor="middle">= 1000</text>
+  <line x1="40" y1="30" x2="70" y2="55" stroke="#ff6e6e" stroke-width="1.5" marker-end="url(#arrow-bad)"/>
+  <line x1="140" y1="30" x2="110" y2="55" stroke="#ff6e6e" stroke-width="1.5" marker-end="url(#arrow-bad)"/>
+  <line x1="40" y1="110" x2="70" y2="85" stroke="#ff6e6e" stroke-width="1.5" marker-end="url(#arrow-bad)"/>
+  <text x="90" y="135" class="label bad" text-anchor="middle">任何程式碼都能直接改</text>
+  <text x="90" y="150" class="label bad" text-anchor="middle">= -500 也合法</text>
+
+  <defs>
+    <marker id="arrow-bad" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <circle cx="4" cy="4" r="3" fill="#ff6e6e"/>
+    </marker>
+  </defs>
+
+  <line x1="200" y1="0" x2="200" y2="200" stroke="#3a3a42" stroke-width="1"/>
+
+  <text x="310" y="20" class="title good" text-anchor="middle">有封裝</text>
+  <rect x="270" y="40" width="80" height="70" rx="40" class="wall"/>
+  <text x="310" y="70" class="label" text-anchor="middle">#balance</text>
+  <text x="310" y="85" class="label" text-anchor="middle">= 1000</text>
+  <line x1="240" y1="60" x2="268" y2="70" stroke="#6ea8ff" stroke-width="1.5" marker-end="url(#arrow-good)"/>
+  <text x="310" y="135" class="label" text-anchor="middle">只能走 deposit()／withdraw()</text>
+  <text x="310" y="150" class="label good" text-anchor="middle">每條路徑都先檢查</text>
+
+  <defs>
+    <marker id="arrow-good" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#6ea8ff"/>
+    </marker>
+  </defs>
+</svg>
