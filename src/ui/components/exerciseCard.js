@@ -8,17 +8,25 @@ import { grade } from '../../core/grader.js';
 import { createSqlEditor, highlightBlocks, hintTables } from './sqlEditor.js';
 import { resultView, errorView, dataTable } from './resultTable.js';
 
-export function exerciseCard(app, { course, exercise: ex, index, onSolved }) {
-  const state = app.progress.ex(ex.id);
+export function exerciseCard(app, { course, exercise: ex, index, onSolved, practice = false }) {
+  // Playground practice is deliberately session-only; lesson progress is untouched.
+  let practiceState = null;
+  const progress = practice ? {
+    ex: () => practiceState,
+    saveDraft: (_id, draft) => { practiceState = { ...practiceState, draft }; },
+    recordAttempt: (_id, correct) => { practiceState = { ...practiceState, attempts: (practiceState?.attempts || 0) + 1, status: correct ? 'solved' : practiceState?.status }; },
+    markRevealed: () => { practiceState = { ...practiceState, revealed: true }; },
+  } : app.progress;
+  const state = progress.ex(ex.id);
   let hintShown = 0;
 
   const statusBadge = h('span', { class: 'badge' });
   const paintStatus = () => {
-    const s = app.progress.ex(ex.id);
+    const s = progress.ex(ex.id);
     statusBadge.className = 'badge';
-    if (s?.status === 'solved') { statusBadge.classList.add('badge-ok'); statusBadge.textContent = s.revealed ? '已完成（看過解答）' : '已完成'; }
-    else if (s?.attempts) { statusBadge.classList.add('badge-warn'); statusBadge.textContent = `嘗試 ${s.attempts} 次`; }
-    else { statusBadge.textContent = '未作答'; }
+    if (s?.status === 'solved') { statusBadge.classList.add('badge-ok'); statusBadge.textContent = practice ? '本次 SQL 通過' : (s.revealed ? '已完成（看過解答）' : '已完成'); }
+    else if (s?.attempts) { statusBadge.classList.add('badge-warn'); statusBadge.textContent = `嘗試 ${s.attempts} 次${practice && s.revealed ? ' · 已看解答' : ''}`; }
+    else { statusBadge.textContent = practice && s?.revealed ? '已看解答（未通過）' : '未作答'; }
     card.classList.toggle('is-solved', s?.status === 'solved');
   };
 
@@ -39,6 +47,9 @@ export function exerciseCard(app, { course, exercise: ex, index, onSolved }) {
     ex.scenario && h('div', { class: 'ex-scenario' },
       h('span', { class: 'ex-avatar' }, icon('user')),
       h('p', {}, ex.scenario)),
+    practice && (ex.verification || ex.deliverable || ex.objective) && h('div', { class: 'pg-brief' },
+      h('strong', {}, '交付前自行核對'),
+      h('div', { class: 'prose', html: renderMarkdown(ex.verification || ex.deliverable || ex.objective) })),
     h('div', { class: 'ex-prompt prose', html: renderMarkdown(ex.prompt) }),
     h('div', { class: 'editor-frame' },
       editorHost,
@@ -58,7 +69,7 @@ export function exerciseCard(app, { course, exercise: ex, index, onSolved }) {
     tables: hintTables(course.dataset),
     onRun: run,
     onSubmit: submit,
-    onChange: (v) => app.progress.saveDraft(ex.id, v),
+    onChange: (v) => progress.saveDraft(ex.id, v),
   });
   paintStatus();
 
@@ -74,7 +85,7 @@ export function exerciseCard(app, { course, exercise: ex, index, onSolved }) {
     const actual = runIsolated(course.dataset, sql);
     const expected = runIsolated(course.dataset, ex.answer);
     const g = grade({ expected, actual, ordered: !!ex.ordered, sql, rules: ex.rules || [] });
-    app.progress.recordAttempt(ex.id, g.correct);
+    progress.recordAttempt(ex.id, g.correct);
     paintStatus();
     clear(output);
 
@@ -84,7 +95,7 @@ export function exerciseCard(app, { course, exercise: ex, index, onSolved }) {
         g.notes.map((n) => h('div', { class: 'feedback-body' }, n)),
         h('div', { class: 'feedback-body muted' }, '建議打開「看解答」，比較標準寫法和其他解法。')));
       if (actual.ok) output.append(resultView(actual, { title: '你的結果' }));
-      toast('答對了！進度已儲存');
+      toast(practice ? 'SQL 結果通過；業務解讀仍需自行核對' : '答對了！進度已儲存');
       card.classList.add('is-solved-flash');
       card.addEventListener('animationend', () => card.classList.remove('is-solved-flash'), { once: true });
       onSolved && onSolved();
@@ -131,7 +142,7 @@ export function exerciseCard(app, { course, exercise: ex, index, onSolved }) {
       buildSolution();
       solutionBox.hidden = false;
       revealBtn.querySelector('span:last-child').textContent = '收起解答';
-      if (app.progress.ex(ex.id)?.status !== 'solved') app.progress.markRevealed(ex.id);
+      if (progress.ex(ex.id)?.status !== 'solved') progress.markRevealed(ex.id);
       paintStatus();
     } else {
       solutionBox.hidden = true;

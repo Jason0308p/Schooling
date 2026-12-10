@@ -270,6 +270,16 @@ summary.side-unit-title:hover { background: var(--surface-2); }
 /* ---------- 練習場 ---------- */
 .page-playground .editor-frame { box-shadow: var(--shadow); }
 .pg-output { margin-top: 8px; }
+.pg-modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.pg-modes .btn[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-strong); }
+.pg-panel[hidden] { display: none; }
+.pg-pickers { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+.pg-pickers label { display: grid; gap: 6px; flex: 1 1 220px; }
+.pg-select { min-width: 0; width: 100%; padding: 10px; border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); }
+.pg-question-meta { margin: 12px 0; color: var(--ink-2); }
+.pg-brief { margin: 14px 0; padding: 14px 18px; border-left: 3px solid var(--brand); background: var(--surface-2); border-radius: var(--radius-sm); }
+.pg-brief .prose { margin-top: 6px; }
+.pg-brief .prose > :last-child { margin-bottom: 0; }
 
 /* ---------- 資料表 ---------- */
 pre.relation { font-size: 0.8125rem; line-height: 1.8; }
