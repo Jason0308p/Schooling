@@ -20,7 +20,7 @@ export const unit = {
           id: 'int.u03.l01.e01',
           title: '找出連續 3 天以上有 completed 訂單的日期區間',
           difficulty: 3,
-          scenario: '面試官說：「請找出哪些日期區間內，每天都有 completed 訂單，且連續天數達 3 天以上。回傳每個連續區間的起始日、結束日和連續天數。」',
+          scenario: '面試官要找出至少連續 3 天都有 completed 訂單的日期區間。',
           prompt: `找出所有「連續 3 天以上每天都有 \`completed\` 訂單」的**日期區間**。
 
 **定義：**
@@ -90,7 +90,7 @@ order_date  | rn | order_date - (rn-1) days = grp
           id: 'int.u03.l01.e02',
           title: '單一 SQL：最近 30 / 60 / 90 天營收對比',
           difficulty: 3,
-          scenario: '面試官說：「請用一個 SQL，算出截至 2026-06-30 最近 30 天、60 天、90 天的 completed 訂單營收，放在同一列回傳，方便直接看趨勢。」',
+          scenario: '面試官要在同一列比較截至 2026-06-30 的 30、60、90 天營收。',
           prompt: `用**單一 SQL statement**（可含 scalar subquery；不可分多次執行），計算截至 **2026-06-30** 的多期間營收對比。
 
 **定義：**
@@ -134,7 +134,7 @@ WHERE status     = 'completed'
           id: 'int.u03.l01.e03',
           title: '每天各分類銷售第一名商品',
           difficulty: 3,
-          scenario: '面試官說：「請找出 2026 年 6 月每一天，每個商品分類裡銷售數量最多的那一件商品。如果有同名次，以 product_id 最小者決勝。」',
+          scenario: '面試官要找出 2026 年 6 月每天各分類的銷量第一名商品。',
           prompt: `找出 **2026 年 6 月**每一天，每個分類中**銷售數量最多的商品**（取第一名）。
 
 **要求：**
@@ -204,7 +204,7 @@ ORDER BY order_date ASC, category ASC;`,
           id: 'int.u03.l01.e04',
           title: '從曝光到首次購買的平均天數',
           difficulty: 3,
-          scenario: '面試官說：「請計算顧客從第一次有記錄的 session，到他第一筆 completed 訂單，平均需要幾天。只計算最終有下單的顧客。」',
+          scenario: '面試官要估算有 session 紀錄且完成購買的顧客，從首次 session 到首購的平均天數。',
           prompt: `計算**有記錄 session 的顧客**，從**第一次 session** 到**第一筆 \`completed\` 訂單**的平均天數。
 
 **要求：**

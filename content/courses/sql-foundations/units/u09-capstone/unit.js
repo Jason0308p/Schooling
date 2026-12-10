@@ -277,9 +277,7 @@ SELECT sp.campaign_name, sp.platform, sp.total_cost,
 FROM spend sp LEFT JOIN revenue rv ON rv.campaign_id = sp.campaign_id
 ORDER BY roas DESC NULLS LAST, sp.campaign_id ASC;`,
           hints: ['先在 order_id 粒度選最後有效 session，再算活動營收；花費獨立彙總後 LEFT JOIN。'],
-          explanation: `本課自訂教學模型（不是 GA4 Last Click）：同會員的 completed 訂單，候選 session 必須 campaign_id 非 NULL，日期在訂單日前 30 個完整日（含第 30 日、不含訂單同日）。選 session_start 最大者，同時刻以 session_id DESC 決勝。每單只歸屬一個活動，無候選不歸因。
-
-先決定每張訂單 winner 再加總，防止同會員多 session 膨脹營收。兩張同額訂單仍需各自計入，不能 SUM(DISTINCT total_amount)。花費先獨立聚合，避免被訂單或 session 重複乘上。跨月接觸仍可符合回溯窗；資料起點附近可能缺窗前資料。歸因不是因果證據。
+          explanation: `先決定每張訂單 winner 再加總，防止同會員多 session 膨脹營收。兩張同額訂單仍需各自計入，不能 SUM(DISTINCT total_amount)。花費先獨立聚合，避免被訂單或 session 重複乘上。跨月接觸仍可符合回溯窗；資料起點附近可能缺窗前資料。歸因不是因果證據。
 
 SQLite DESC 預設已將 NULL 排最後；NULLS LAST 是明示意圖，不是修正預設。相同 ROAS 以 campaign_id ASC 決勝。`,
           negatives: [

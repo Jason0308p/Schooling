@@ -19,7 +19,7 @@ export const unit = {
           id: 'ga4.u03.l01.e01',
           title: '建立 GA4 事件觸及表',
           difficulty: 2,
-          scenario: 'Growth 團隊想看網站整體的 5 步驟事件觸及分析（非序列漏斗），先檢查事件觸及與埋點，再規劃序列漏斗。',
+          scenario: 'Growth 團隊先檢查 5 種事件的觸及與埋點，再規劃序列漏斗。',
           prompt: `計算各事件獨立觸及統計，包含 5 個階段：\`page_view\`、\`view_item\`、\`add_to_cart\`、\`begin_checkout\`、\`purchase\`。
 
 每個階段統計不重複的 \`session_id\` 數量，欄位命名為 \`sessions\`。

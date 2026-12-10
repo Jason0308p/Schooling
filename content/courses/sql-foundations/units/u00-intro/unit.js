@@ -18,7 +18,7 @@ export const unit = {
           id: 'sqlf.u00.l01.e01',
           title: '看看會員資料長什麼樣',
           difficulty: 1,
-          scenario: '你第一天上班，主管說：「先去看看會員資料表有哪些欄位，熟悉一下。」',
+          scenario: '主管要你先查看會員資料表的欄位與資料樣貌。',
           prompt: '從 `customers` 資料表取出**所有欄位**，只要**前 10 筆**。',
           starter: 'SELECT ',
           answer: 'SELECT *\nFROM customers\nLIMIT 10;',
@@ -28,7 +28,7 @@ export const unit = {
           ],
           explanation:
             '`SELECT *` 代表全部欄位，`FROM customers` 指定資料表，`LIMIT 10` 限制只回傳 10 筆。\n\n' +
-            '實務上第一次接觸一張表時，最常做的就是 `SELECT * ... LIMIT 10`：快速看欄位和資料長相，又不會一次撈出幾百萬筆把系統拖慢。',
+            '初看資料表時加上 `LIMIT 10`，避免一次取回大量資料。',
           mistakes: ['把 LIMIT 寫在 FROM 前面，SQL 子句有固定順序', '表名拼錯成 customer（少了 s）'],
         },
       ],
@@ -51,7 +51,7 @@ export const unit = {
           hints: ['不需要 LIMIT，因為要全部的資料'],
           explanation:
             '不加 `LIMIT` 就會回傳整張表。`campaigns` 只有 8 筆，直接全撈沒問題。\n\n' +
-            '但面對 `events` 這種動輒上千萬筆的表，實務上**一定**先加 LIMIT 看樣子。在 BigQuery 上，撈越多欄位、越多資料就**付越多錢**（按掃描量計費）。',
+            '查看大型資料表時先限制回傳列數；在 BigQuery 上也要限制掃描的欄位與資料量，因為掃描量影響費用。',
           mistakes: [],
         },
       ],
@@ -74,7 +74,7 @@ export const unit = {
           hints: ['註解不影響結果，有沒有寫都會判對，但請養成習慣'],
           explanation:
             '這題的重點是格式。批改只看結果，所以單行的 `select * from products` 也會判對。' +
-            '但實際工作上，你的 SQL 會被同事讀、被自己三個月後重讀，**排版就是可讀性**。',
+            '排版方便同事與日後的自己閱讀查詢。',
           mistakes: [],
         },
       ],

@@ -21,7 +21,7 @@ export const unit = {
           id: 'int.u02.l01.e01',
           title: '月份 Cohort 留存率（M0–M3）',
           difficulty: 3,
-          scenario: '這是我們 Growth 團隊面試的核心筆試題。請計算 2025-07 ~ 2025-09 三個 Cohort 的 M0 到 M3 留存率。',
+          scenario: 'Growth 團隊要比較 2025-07 ~ 2025-09 Cohort 的 M0 到 M3 留存率。',
           prompt: `計算 **2025-07、2025-08、2025-09** 三個月首購 Cohort 的留存率（M0 ~ M3）。
 
 **定義：**
@@ -101,7 +101,7 @@ ORDER BY cohort_month ASC;`,
           id: 'int.u02.l01.e02',
           title: 'RFM 分群各組占總營收比例',
           difficulty: 3,
-          scenario: '面試官說：「請用 RFM 框架，把顧客分成高價值和低價值兩組，算出每組占全體 completed 訂單總營收的比例。基準日用 2026-06-30。」',
+          scenario: '面試官要以 2026-06-30 為基準日，按 RFM 分群比較 completed 訂單營收占比。',
           prompt: `所有指標只讀取 order_date <= '2026-06-30' 的訂單（含截止日）。
 
 用以下 **RFM 簡化分群**，計算各群組的顧客數與占總營收比例。
@@ -233,7 +233,7 @@ ORDER BY days_since_last ASC;`,
           id: 'int.u02.l01.e04',
           title: '廣告活動 ROAS 分析',
           difficulty: 3,
-          scenario: '這是行銷科技團隊的面試題。請計算 2025 年第四季（10–12 月）各廣告活動的 ROAS，並保留沒有歸因訂單的活動。',
+          scenario: '行銷科技團隊要比較 2025 年第四季各廣告活動的 ROAS，包括沒有歸因訂單的活動。',
           prompt: `計算 [2025-10-01, 2026-01-01) 的廣告 ROAS。訂單日期與 spend_date 都使用此報表期間；session 回溯可跨報表起點，不另限制在同月或同季。
 
 本課自訂教學模型（不是 GA4 Last Click）：同會員的 completed 訂單，候選 session 必須 campaign_id 非 NULL，日期在訂單日前 30 個完整日（含第 30 日、不含訂單同日）。選 session_start 最大者，同時刻以 session_id DESC 決勝。每單只歸屬一個活動，無候選不歸因。
@@ -355,7 +355,7 @@ ORDER BY roas DESC NULLS LAST, sp.campaign_id ASC;`,
           id: 'int.u02.l01.e05',
           title: '購買保溫杯的人中，同時也買了馬克杯的占比',
           difficulty: 3,
-          scenario: '面試官說：「我想知道買過保溫杯的顧客裡，有多少比例也買過馬克杯？這種分析我們叫 co-purchase analysis。請算出這個比例。」',
+          scenario: '面試官要用 co-purchase analysis 評估保溫杯買家購買馬克杯的比例。',
           prompt: `計算**買過\`保溫杯\`的顧客**中，同時也購買過**\`馬克杯\`**的人數與占比。
 
 **要求：**

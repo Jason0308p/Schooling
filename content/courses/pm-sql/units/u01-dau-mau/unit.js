@@ -21,7 +21,7 @@ export const unit = {
           title: '計算 2025 年每月 DAU 平均值',
           difficulty: 1,
           ordered: true,
-          scenario: '你的 CEO 每週一看「上週平均 DAU」，你需要用 SQL 算出每個月的平均 DAU。',
+          scenario: 'CEO 要追蹤每月平均 DAU。',
           prompt: `計算 2025 年**每個月的平均 DAU**（每日活躍用戶數的月平均）。
 
 **步驟：**
@@ -73,7 +73,7 @@ ORDER BY month;`,
           title: '計算 2025 年每月 MAU',
           difficulty: 1,
           ordered: true,
-          scenario: '投資人問：「你們的月活是多少？」你需要從資料庫裡直接查出每月 MAU。',
+          scenario: '投資人要看每月 MAU 趨勢。',
           prompt: `計算 2025 年**每個月的 MAU**（月活躍用戶數）。
 
 定義：某月只要在 \`daily_active\` 中有任何一筆紀錄，就算該月活躍。
@@ -93,7 +93,7 @@ ORDER BY month;`,
             'MAU = 該月有出現過的不重複用戶數',
             '用 strftime(\'%Y-%m\', log_date) 取出年月再 GROUP BY',
           ],
-          explanation: `**MAU 定義：** 該月至少有一天活躍的不重複用戶數。一行 COUNT DISTINCT 搞定。
+          explanation: `**MAU 定義：** 該月至少有一天活躍的不重複用戶數。
 
 **常見錯誤：**
 - 忘記 DISTINCT：同一用戶當月有多天紀錄會被重複計算`,
@@ -106,7 +106,7 @@ ORDER BY month;`,
           title: '各方案用戶的月活比較',
           difficulty: 2,
           ordered: true,
-          scenario: '你想了解 free、pro、enterprise 用戶的活躍程度差異，以決定是否要針對 free 用戶設計轉換推廣活動。',
+          scenario: 'PM 要比較 free、pro、enterprise 的月活，評估 free 用戶轉換推廣。',
           prompt: `計算 2025 年每個月、每種 **\`plan\`** 的 MAU。
 
 需要 JOIN \`users\` 表取得方案資訊。
@@ -153,7 +153,7 @@ ORDER BY month, u.plan;`,
           title: '計算每月 Stickiness',
           difficulty: 2,
           ordered: true,
-          scenario: '你的產品 Lead 說：「Stickiness 低於 20% 就要警惕。」你需要每月追蹤這個數字。',
+          scenario: '產品 Lead 要每月追蹤 Stickiness。',
           prompt: `計算 2025 年**每個月的 Stickiness**（= 當月平均 DAU ÷ MAU × 100%）。
 
 **步驟建議：**

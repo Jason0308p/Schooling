@@ -55,7 +55,7 @@ export const unit = {
           answer: 'SELECT product_name, price\nFROM products\nORDER BY price DESC, product_id ASC\nLIMIT 5;',
           ordered: true,
           hints: ['ORDER BY price DESC, product_id ASC 表示由大到小', 'LIMIT 5 只取前 5 筆'],
-          explanation: 'Excel 需要點「Z→A」排序再手動刪掉後面的列。SQL 一行搞定：`ORDER BY price DESC, product_id ASC LIMIT 5`。',
+          explanation: '`ORDER BY price DESC, product_id ASC LIMIT 5` 先按價格降冪、同價按商品 ID 升冪，再取前 5 筆。',
           negatives: [
             'SELECT product_name, price FROM products ORDER BY price LIMIT 5;',
           ],

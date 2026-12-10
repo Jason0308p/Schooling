@@ -21,7 +21,7 @@ export const unit = {
           id: 'int.u01.l01.e01',
           title: '各分類銷售前五名商品',
           difficulty: 2,
-          scenario: '這是我們數據分析師二面的第一題。請在 15 分鐘內完成。',
+          scenario: '面試限時 15 分鐘：從成交明細找出銷量最高的商品。',
           prompt: `銷量相同時以 product_id ASC 決勝。
 
 找出所有 \`completed\` 訂單中，**銷售數量最多的前 5 件商品**，並附上其所屬分類。
@@ -66,7 +66,7 @@ LIMIT 5;`,
           id: 'int.u01.l01.e02',
           title: '買了保溫杯卻從未買過帆布袋的會員',
           difficulty: 2,
-          scenario: '行銷主管想做交叉銷售推廣，需要一份「有買保溫杯、但沒買過帆布袋」的會員名單。這是筆試第二題。',
+          scenario: '行銷主管需要買過保溫杯、但沒買過帆布袋的交叉銷售名單。',
           prompt: `找出「曾在 completed 訂單中購買過\`保溫杯\`，但從未購買過\`帆布袋\`」的會員。
 
 **要求：**
@@ -117,7 +117,7 @@ ORDER BY c.customer_id;`,
           id: 'int.u01.l01.e03',
           title: '找出高於全體平均客單價的會員',
           difficulty: 2,
-          scenario: '面試官說：「我們想知道哪些會員的平均消費能力比整體高，這些人值得做 VIP 分級。請用你覺得最清楚的寫法。」',
+          scenario: '面試官要找平均訂單金額高於整體平均的會員，作為 VIP 分級候選。',
           prompt: `計算每位會員的**平均訂單金額**，找出高於**全體會員平均客單價**的會員。
 
 **要求：**
@@ -191,7 +191,7 @@ ORDER BY avg_order_value DESC;`,
           id: 'int.u01.l01.e04',
           title: '找出每筆訂單金額高於該會員自身歷史平均的訂單',
           difficulty: 2,
-          scenario: '面試官說：「我想找出哪些訂單是這個人破紀錄的消費，也就是這筆訂單金額超過他自己的歷史平均。請用視窗函數實作。」',
+          scenario: '面試官要用視窗函數找出高於顧客自身平均金額的訂單。',
           prompt: `找出每筆 \`completed\` 訂單中，\`total_amount\` **高於該顧客自身歷史平均金額**的訂單。
 
 **要求：**
@@ -252,7 +252,7 @@ ORDER BY customer_id ASC, order_date ASC;`,
           id: 'int.u01.l01.e05',
           title: '月營收趨勢與環比增長',
           difficulty: 2,
-          scenario: '面試官說：「請用一個 SQL，算出每個月的 completed 訂單營收，以及和上個月相比的成長率（環比），結果按月份排序。」',
+          scenario: '面試官要比較每月 completed 訂單營收及其環比成長率。',
           prompt: `計算每月 \`completed\` 訂單的營收，並用 LAG 計算**月環比增長率**。
 
 **要求：**

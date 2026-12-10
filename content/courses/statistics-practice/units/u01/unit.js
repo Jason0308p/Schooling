@@ -26,7 +26,7 @@ export const unit = {
             "改用詢價事件代替活躍"
           ],
           "answer": 2,
-          "explanation": "觀察窗口未滿不是未留存；需與已滿窗口cohort分開。"
+          "explanation": "窗口未滿不是未留存；須與成熟cohort分開。"
         },
         {
           "id": "stp.u01.l01.e02",

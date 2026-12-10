@@ -54,9 +54,7 @@ LEFT JOIN 不可改成 INNER JOIN——INNER JOIN 只保留有啟動的用戶，
 
 Time-to-value = 第一次使用 \`dashboard\` 的日期 − \`signup_date\`（天數，用 julianday 計算）
 
-**回傳欄位：** \`activated_users\`、\`avg_days_to_value\`（保留一位小數）、\`median_approx\`（用整數近似中位數：對 days_to_value 排序後取中間值，SQLite 用 MIN(days) OVER ... 近似即可，或直接省略改回傳 \`min_days\`、\`max_days\`）
-
-簡化版：只回傳 \`activated_users\`、\`avg_days_to_value\`、\`min_days\`、\`max_days\``,
+**回傳欄位：** \`activated_users\`、\`avg_days_to_value\`（保留一位小數）、\`min_days\`、\`max_days\``,
           answer: `WITH ttv AS (
   SELECT
     u.user_id,

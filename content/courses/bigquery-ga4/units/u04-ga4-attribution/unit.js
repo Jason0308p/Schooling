@@ -128,7 +128,7 @@ ORDER BY attributed_revenue DESC, w.campaign_id ASC;`,
             '先 JOIN 產生窗內候選，再 ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY session_start DESC, session_id DESC)',
             '先 WHERE touch_rank = 1，再按 campaign 彙總；不可只對訂單數 DISTINCT 卻重複 SUM 金額',
           ],
-          explanation: `本課自訂「前 30 個完整日、最後有活動的 session」模型：同會員、completed 訂單，session 日期在訂單日往前 30 日（含）至訂單日前一日（含）；因 order_date 只有日期，不猜同日先後，排除訂單當日。只在 campaign_id 非 NULL 的候選中選 session_start 最大者，同時間以 session_id DESC 決勝。每單唯一歸屬，無候選不歸因。這不是 GA4 Last Click，也不處理匿名跨裝置、direct 規則或因果推論。 先挑每單唯一 winner，再 SUM，才不會同單被多個 session 或活動重複認領。SUM(DISTINCT total_amount) 也不對，因為不同訂單可以同額。ROAS 僅是此模型與選定資料期間的教學比值，不證明廣告增量效果。`,
+          explanation: `先挑每單唯一 winner，再 SUM，才不會同單被多個 session 或活動重複認領。SUM(DISTINCT total_amount) 也不對，因為不同訂單可以同額。ROAS 僅是此模型與選定資料期間的教學比值，不證明廣告增量效果。`,
           negatives: [
             `WITH ranked_touches AS (
   SELECT o.order_id, o.total_amount, s.campaign_id,

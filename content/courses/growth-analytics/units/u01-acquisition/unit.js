@@ -74,7 +74,7 @@ ORDER BY active_rate_pct DESC;`,
           id: 'gh.u01.l01.e03',
           title: '渠道付費轉換率 × 平台交叉分析',
           difficulty: 3,
-          scenario: '你想找出：哪個渠道在哪個平台的付費轉換率最高，作為行銷投放組合的建議依據。',
+          scenario: '行銷團隊要比較渠道與平台組合的付費轉換率，作為投放參考。',
           prompt: `計算各 **acquisition_channel × platform** 組合的**付費轉換率**（plan 為 \`pro\` 或 \`enterprise\` 的比例）。
 
 只保留用戶數 **≥ 20** 的組合，避免小樣本雜訊。

@@ -26,7 +26,7 @@ export const unit = {
             "不行，平均會變24"
           ],
           "answer": 1,
-          "explanation": "SE 的縮減依賴獨立資訊增加；複製資料不能創造新的抽樣單位。"
+          "explanation": "複製資料不增加獨立抽樣單位，SE 不會因此縮減。"
         },
         {
           "id": "stf.u01.l01.e02",
@@ -83,7 +83,7 @@ export const unit = {
             "平均95%等於6"
           ],
           "answer": 2,
-          "explanation": "涵蓋率描述建構區間的程序；不是個體數值或下一筆工單的分布。"
+          "explanation": "涵蓋率描述建構區間的程序，不描述個體或下一筆工單。"
         }
       ]
     },

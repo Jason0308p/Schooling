@@ -19,7 +19,7 @@ export const unit = {
           id: 'pm.u02.l01.e01',
           title: '計算整體 Day 7 留存率',
           difficulty: 2,
-          scenario: '你們剛上線一個新手引導流程，想知道整體 Day 7 留存率是否有改善。',
+          scenario: '新手引導改版後，PM 要追蹤整體 Day 7 留存率。',
           prompt: `計算所有用戶的 **Day 7 留存率**。
 
 定義：用戶在 **signup_date + 7 天**（±1 天容差，即第 6–8 天）有出現在 \`daily_active\` 中，視為 Day 7 留存。
@@ -70,7 +70,7 @@ LEFT JOIN daily_active da
           id: 'pm.u02.l01.e02',
           title: '同時計算 Day 1 / Day 7 / Day 30 留存率',
           difficulty: 3,
-          scenario: '你需要向 CEO 報告一張「留存快照」表，同時呈現 D1、D7、D30 三個數字。',
+          scenario: 'CEO 需要同表比較 D1、D7、D30 留存率。',
           prompt: `在同一個查詢中，計算所有用戶的 **Day 1、Day 7、Day 30 留存率**。
 
 容差定義：
@@ -262,7 +262,7 @@ Cohort、方案及版本間的差異僅是描述性相關，不證明改版或 P
           title: '完整 Cohort 留存表（W1 / W2 / W4）',
           difficulty: 3,
           ordered: true,
-          scenario: '你需要製作一張 Cohort 留存表，呈現在 Board 上，讓大家看到各個月份用戶的留存趨勢。',
+          scenario: 'PM 要在 Board 上比較各註冊月份的留存趨勢。',
           prompt: `計算 2025-01 ~ 2025-06 各 Cohort 的 **W1（第 1–7 天）、W2（第 8–14 天）、W4（第 22–28 天）留存率**。
 
 **回傳欄位：** \`cohort_month\`、\`cohort_size\`、\`w1_pct\`、\`w2_pct\`、\`w4_pct\`（百分比，保留一位小數）

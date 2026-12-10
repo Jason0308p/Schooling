@@ -96,7 +96,7 @@ export const unit = {
             'D. 只能用 Table 呈現，Pivot Table 不支援兩個維度',
           ],
           answer: 1,
-          explanation: 'Pivot Table 的設定邏輯：**列維度（Row dimension）** 決定左側的分組項目，**欄維度（Column dimension）** 決定頂部的分組項目，**指標（Metric）** 是交叉格子裡顯示的數值。因此「流量來源」放列維度、「裝置類型」放欄維度、「Sessions」放指標，就能得到正確的交叉分析表。',
+          explanation: '將「流量來源」放**列維度（Row dimension）**、「裝置類型」放**欄維度（Column dimension）**、「Sessions」放**指標（Metric）**，即可按來源與裝置交叉比較工作階段數。',
         },
         {
           id: 'ls.u02.l02.q03',

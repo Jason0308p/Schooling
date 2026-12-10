@@ -26,7 +26,7 @@ export const unit = {
           question: "哪種輸入會破壞此方法的保證？",
           options: ["A. 有重複值", "B. 有負數", "C. 未排序的陣列", "D. 空陣列"],
           answer: 2,
-          explanation: "指標移動的單調性依賴有序前提。"
+          explanation: "未排序時，移動一端無法排除另一端與中間值的配對。"
         },
       ],
     },

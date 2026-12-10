@@ -83,7 +83,7 @@ export const unit = {
             "只有連續t檢定能分析"
           ],
           "answer": 2,
-          "explanation": "Fisher可對2×2固定邊際條件下做精確尾端計算。複製格數會假造資訊。"
+          "explanation": "Fisher可在2×2固定邊際下精確計算尾端機率；複製格數不增加資訊。"
         }
       ]
     },

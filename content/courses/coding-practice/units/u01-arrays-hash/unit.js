@@ -17,7 +17,7 @@ export const unit = {
           question: "若輸入 [8,3,8,3]，應回傳？",
           options: ["A. 3", "B. 8", "C. null", "D. [8,3]"],
           answer: 1,
-          explanation: "第三格的 8 是掃描時第一個再次出現的值。"
+          explanation: "第三格先重遇 8；第四格才重遇 3。"
         },
         {
           id: "cp.u01.l01.q02",
@@ -26,7 +26,7 @@ export const unit = {
           question: "為何不先排序？",
           options: ["A. 排序會改變掃描次序", "B. Set 不能存數字", "C. 排序一定需要 O(n²)", "D. 排序不能處理負數"],
           answer: 0,
-          explanation: "要求依原始掃描順序判斷第一次重複；排序可能破壞此順序。"
+          explanation: "排序可能改變原始掃描次序，無法據此判定哪個值先重複。"
         },
       ],
     },
