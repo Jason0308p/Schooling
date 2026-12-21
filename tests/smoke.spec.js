@@ -12,13 +12,13 @@ function watchErrors(page) {
   return errors;
 }
 
-test('首頁：顯示 19 張課程卡、不載入 SQL 引擎', async ({ page }) => {
+test('首頁：顯示 20 張課程卡、不載入 SQL 引擎', async ({ page }) => {
   const errors = watchErrors(page);
   const sqlRequests = [];
   page.on('request', (r) => { if (/sql-wasm/.test(r.url())) sqlRequests.push(r.url()); });
 
   await page.goto('/');
-  await expect(page.locator('.catalog-card')).toHaveCount(19);
+  await expect(page.locator('.catalog-card')).toHaveCount(20);
   expect(sqlRequests).toEqual([]);
   expect(errors).toEqual([]);
 });
@@ -83,7 +83,7 @@ test('程式面試分類只顯示三門新課', async ({ page }) => {
   await expect(page.locator('.catalog-card').nth(1)).toContainText('演算法');
   await expect(page.locator('.catalog-card').nth(2)).toContainText('面試題');
   await page.getByRole('tab', { name: 'SQL 分析' }).click();
-  await expect(page.locator('.catalog-card')).toHaveCount(5);
+  await expect(page.locator('.catalog-card')).toHaveCount(6);
 });
 
 test('手機版程式面試路徑與課程沒有水平溢出', async ({ page }) => {

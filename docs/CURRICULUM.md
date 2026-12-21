@@ -1,6 +1,6 @@
 # Schooling 課程版圖
 
-Schooling 以「工作中能直接使用」為課程設計原則。目前共有 **19 門課、139 課、348 題、204 個可執行 SQL 課文範例**，另有 12 課固定統計數值案例。
+Schooling 以「工作中能直接使用」為課程設計原則。本機目前共有 **20 門課、151 課、360 題、204 個可執行 SQL 課文範例**，另有 12 課固定統計數值案例；新增 BigQuery 實作課六單元尚未部署。
 
 ## 建議學習路徑
 
@@ -12,7 +12,7 @@ Schooling 以「工作中能直接使用」為課程設計原則。目前共有 
 - **統計雙入口與角色分支**：已發布12課同一CTA合格詢價專案，保留基本概念／符號供查閱，再以MAIN與明確獨立旁支推導到上線備忘錄。DA capstone與DS capstone皆用獨立模擬資料、不可併回MAIN；RFM、歸因與DE抽樣／漂移runbook仍未發布。
 
 - **SQL 入門**：Excel → SQL → SQL 實戰分析 → SQL 面試題庫
-- **行銷分析**：SQL 實戰分析 → BigQuery × GA4 → Looker Studio → Growth Analytics
+- **行銷分析**：SQL 實戰分析 → BigQuery × GA4 → GA4 BigQuery 原生資料工程實戰（本機六單元）→ Looker Studio → Growth Analytics
 - **PM 能力**：PM SQL → Growth Analytics → PRD 寫作 → AI 工作術
 - **AI 生產力**：AI 工作術 → Prompt Engineering 中文實戰
 

@@ -1,0 +1,2454 @@
+{
+  "events": [
+    {
+      "event_date": "20260401",
+      "event_timestamp": 1775037600000000,
+      "arrival_date": "20260401",
+      "event_id": "c0-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c0",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1000,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260401",
+      "event_timestamp": 1775041200000000,
+      "arrival_date": "20260401",
+      "event_id": "d0-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d0",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2000,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260401",
+      "event_timestamp": 1775044800000000,
+      "arrival_date": "20260404",
+      "event_id": "c0-buy",
+      "event_name": "purchase",
+      "user_pseudo_id": "c0",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1000,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "C0",
+      "amount": 40,
+      "items": [
+        {
+          "item_id": "A",
+          "quantity": 1,
+          "price": 15
+        },
+        {
+          "item_id": "B",
+          "quantity": 1,
+          "price": 25
+        }
+      ]
+    },
+    {
+      "event_date": "20260401",
+      "event_timestamp": 1775044800000000,
+      "arrival_date": "20260401",
+      "event_id": "c0-retry",
+      "event_name": "purchase",
+      "user_pseudo_id": "c0",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1000,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "C0",
+      "amount": 40,
+      "items": [
+        {
+          "item_id": "A",
+          "quantity": 1,
+          "price": 15
+        },
+        {
+          "item_id": "B",
+          "quantity": 1,
+          "price": 25
+        }
+      ]
+    },
+    {
+      "event_date": "20260401",
+      "event_timestamp": 1775084400000000,
+      "arrival_date": "20260401",
+      "event_id": "night-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "night",
+      "device": {
+        "category": "tablet"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "social",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 9999,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260402",
+      "event_timestamp": 1775088000000000,
+      "arrival_date": "20260402",
+      "event_id": "night-buy",
+      "event_name": "purchase",
+      "user_pseudo_id": "night",
+      "device": {
+        "category": "tablet"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "social",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 9999,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "NIGHT",
+      "amount": 18,
+      "items": [
+        {
+          "item_id": "N",
+          "quantity": 1,
+          "price": 18
+        }
+      ]
+    },
+    {
+      "event_date": "20260402",
+      "event_timestamp": 1775124000000000,
+      "arrival_date": "20260402",
+      "event_id": "c1-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c1",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1001,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260402",
+      "event_timestamp": 1775127600000000,
+      "arrival_date": "20260402",
+      "event_id": "d1-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d1",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2001,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260402",
+      "event_timestamp": 1775134800000000,
+      "arrival_date": "20260402",
+      "event_id": "d1-buy",
+      "event_name": "purchase",
+      "user_pseudo_id": "d1",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2001,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "D1",
+      "amount": 40,
+      "items": [
+        {
+          "item_id": "X",
+          "quantity": 1,
+          "price": 40
+        }
+      ]
+    },
+    {
+      "event_date": "20260403",
+      "event_timestamp": 1775203200000000,
+      "arrival_date": "20260403",
+      "event_id": "c0-ref1",
+      "event_name": "refund",
+      "user_pseudo_id": "c0",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1000,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "C0",
+      "amount": 5,
+      "items": []
+    },
+    {
+      "event_date": "20260403",
+      "event_timestamp": 1775210400000000,
+      "arrival_date": "20260403",
+      "event_id": "c2-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c2",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1002,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260403",
+      "event_timestamp": 1775214000000000,
+      "arrival_date": "20260403",
+      "event_id": "d2-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d2",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2002,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260404",
+      "event_timestamp": 1775289600000000,
+      "arrival_date": "20260404",
+      "event_id": "c0-ref2",
+      "event_name": "refund",
+      "user_pseudo_id": "c0",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1000,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "C0",
+      "amount": 7,
+      "items": []
+    },
+    {
+      "event_date": "20260404",
+      "event_timestamp": 1775296800000000,
+      "arrival_date": "20260404",
+      "event_id": "c3-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c3",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1003,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260404",
+      "event_timestamp": 1775300400000000,
+      "arrival_date": "20260404",
+      "event_id": "d3-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d3",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2003,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260405",
+      "event_timestamp": 1775379600000000,
+      "arrival_date": "20260405",
+      "event_id": "missing-user",
+      "event_name": "purchase",
+      "user_pseudo_id": null,
+      "device": {
+        "category": "tablet"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": null,
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 3000,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "ORPHAN",
+      "amount": 99,
+      "items": []
+    },
+    {
+      "event_date": "20260405",
+      "event_timestamp": 1775383200000000,
+      "arrival_date": "20260405",
+      "event_id": "c4-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c4",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1004,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260405",
+      "event_timestamp": 1775386800000000,
+      "arrival_date": "20260405",
+      "event_id": "d4-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d4",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2004,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260405",
+      "event_timestamp": 1775390400000000,
+      "arrival_date": "20260405",
+      "event_id": "c4-buy",
+      "event_name": "purchase",
+      "user_pseudo_id": "c4",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1004,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "C4",
+      "amount": 40,
+      "items": [
+        {
+          "item_id": "A",
+          "quantity": 1,
+          "price": 40
+        }
+      ]
+    },
+    {
+      "event_date": "20260406",
+      "event_timestamp": 1775469600000000,
+      "arrival_date": "20260406",
+      "event_id": "c5-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c5",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1005,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260406",
+      "event_timestamp": 1775473200000000,
+      "arrival_date": "20260406",
+      "event_id": "d5-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d5",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": null,
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2005,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260407",
+      "event_timestamp": 1775552400000000,
+      "arrival_date": "20260407",
+      "event_id": "missing-sid",
+      "event_name": "session_start",
+      "user_pseudo_id": "missing",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": null,
+      "event_params": [],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260407",
+      "event_timestamp": 1775556000000000,
+      "arrival_date": "20260407",
+      "event_id": "c6-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c6",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1006,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260407",
+      "event_timestamp": 1775559600000000,
+      "arrival_date": "20260407",
+      "event_id": "d6-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d6",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2006,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260408",
+      "event_timestamp": 1775642400000000,
+      "arrival_date": "20260408",
+      "event_id": "c7-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c7",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1007,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260408",
+      "event_timestamp": 1775646000000000,
+      "arrival_date": "20260408",
+      "event_id": "d7-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d7",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2007,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260409",
+      "event_timestamp": 1775728800000000,
+      "arrival_date": "20260409",
+      "event_id": "c8-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c8",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1008,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260409",
+      "event_timestamp": 1775732400000000,
+      "arrival_date": "20260409",
+      "event_id": "d8-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d8",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2008,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260409",
+      "event_timestamp": 1775736000000000,
+      "arrival_date": "20260409",
+      "event_id": "c8-buy",
+      "event_name": "purchase",
+      "user_pseudo_id": "c8",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1008,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "C8",
+      "amount": 40,
+      "items": [
+        {
+          "item_id": "A",
+          "quantity": 1,
+          "price": 40
+        }
+      ]
+    },
+    {
+      "event_date": "20260410",
+      "event_timestamp": 1775815200000000,
+      "arrival_date": "20260410",
+      "event_id": "c9-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c9",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1009,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260410",
+      "event_timestamp": 1775818800000000,
+      "arrival_date": "20260410",
+      "event_id": "d9-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d9",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2009,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260411",
+      "event_timestamp": 1775901600000000,
+      "arrival_date": "20260411",
+      "event_id": "c10-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c10",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1010,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260411",
+      "event_timestamp": 1775905200000000,
+      "arrival_date": "20260411",
+      "event_id": "d10-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d10",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2010,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260412",
+      "event_timestamp": 1775988000000000,
+      "arrival_date": "20260412",
+      "event_id": "c11-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c11",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1011,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260412",
+      "event_timestamp": 1775991600000000,
+      "arrival_date": "20260412",
+      "event_id": "d11-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d11",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2011,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260413",
+      "event_timestamp": 1776074400000000,
+      "arrival_date": "20260413",
+      "event_id": "c12-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c12",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1012,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260413",
+      "event_timestamp": 1776078000000000,
+      "arrival_date": "20260413",
+      "event_id": "d12-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d12",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2012,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260413",
+      "event_timestamp": 1776081600000000,
+      "arrival_date": "20260413",
+      "event_id": "c12-buy",
+      "event_name": "purchase",
+      "user_pseudo_id": "c12",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1012,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "C12",
+      "amount": 40,
+      "items": [
+        {
+          "item_id": "A",
+          "quantity": 1,
+          "price": 40
+        }
+      ]
+    },
+    {
+      "event_date": "20260414",
+      "event_timestamp": 1776160800000000,
+      "arrival_date": "20260414",
+      "event_id": "c13-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c13",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1013,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260414",
+      "event_timestamp": 1776164400000000,
+      "arrival_date": "20260414",
+      "event_id": "d13-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d13",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2013,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260415",
+      "event_timestamp": 1776247200000000,
+      "arrival_date": "20260415",
+      "event_id": "c14-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c14",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1014,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260415",
+      "event_timestamp": 1776250800000000,
+      "arrival_date": "20260415",
+      "event_id": "d14-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d14",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2014,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260416",
+      "event_timestamp": 1776333600000000,
+      "arrival_date": "20260416",
+      "event_id": "c15-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c15",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1015,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260416",
+      "event_timestamp": 1776337200000000,
+      "arrival_date": "20260416",
+      "event_id": "d15-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d15",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2015,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260417",
+      "event_timestamp": 1776420000000000,
+      "arrival_date": "20260417",
+      "event_id": "c16-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c16",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1016,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260417",
+      "event_timestamp": 1776423600000000,
+      "arrival_date": "20260417",
+      "event_id": "d16-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d16",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2016,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260417",
+      "event_timestamp": 1776427200000000,
+      "arrival_date": "20260417",
+      "event_id": "c16-buy",
+      "event_name": "purchase",
+      "user_pseudo_id": "c16",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1016,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "C16",
+      "amount": 40,
+      "items": [
+        {
+          "item_id": "A",
+          "quantity": 1,
+          "price": 40
+        }
+      ]
+    },
+    {
+      "event_date": "20260418",
+      "event_timestamp": 1776506400000000,
+      "arrival_date": "20260418",
+      "event_id": "c17-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c17",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1017,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260418",
+      "event_timestamp": 1776510000000000,
+      "arrival_date": "20260418",
+      "event_id": "d17-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d17",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2017,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260419",
+      "event_timestamp": 1776592800000000,
+      "arrival_date": "20260419",
+      "event_id": "c18-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c18",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1018,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260419",
+      "event_timestamp": 1776596400000000,
+      "arrival_date": "20260419",
+      "event_id": "d18-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d18",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2018,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260420",
+      "event_timestamp": 1776679200000000,
+      "arrival_date": "20260420",
+      "event_id": "c19-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c19",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1019,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260420",
+      "event_timestamp": 1776682800000000,
+      "arrival_date": "20260420",
+      "event_id": "d19-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d19",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2019,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260421",
+      "event_timestamp": 1776765600000000,
+      "arrival_date": "20260421",
+      "event_id": "c20-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c20",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1020,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260421",
+      "event_timestamp": 1776769200000000,
+      "arrival_date": "20260421",
+      "event_id": "d20-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d20",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2020,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260421",
+      "event_timestamp": 1776772800000000,
+      "arrival_date": "20260421",
+      "event_id": "c20-buy",
+      "event_name": "purchase",
+      "user_pseudo_id": "c20",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1020,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "C20",
+      "amount": 40,
+      "items": [
+        {
+          "item_id": "A",
+          "quantity": 1,
+          "price": 40
+        }
+      ]
+    },
+    {
+      "event_date": "20260422",
+      "event_timestamp": 1776852000000000,
+      "arrival_date": "20260422",
+      "event_id": "c21-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c21",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1021,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260422",
+      "event_timestamp": 1776855600000000,
+      "arrival_date": "20260422",
+      "event_id": "d21-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d21",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2021,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260423",
+      "event_timestamp": 1776938400000000,
+      "arrival_date": "20260423",
+      "event_id": "c22-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c22",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1022,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260423",
+      "event_timestamp": 1776942000000000,
+      "arrival_date": "20260423",
+      "event_id": "d22-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d22",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2022,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260424",
+      "event_timestamp": 1777024800000000,
+      "arrival_date": "20260424",
+      "event_id": "c23-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c23",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1023,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260424",
+      "event_timestamp": 1777028400000000,
+      "arrival_date": "20260424",
+      "event_id": "d23-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d23",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2023,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260425",
+      "event_timestamp": 1777111200000000,
+      "arrival_date": "20260425",
+      "event_id": "c24-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c24",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1024,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260425",
+      "event_timestamp": 1777114800000000,
+      "arrival_date": "20260425",
+      "event_id": "d24-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d24",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2024,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260425",
+      "event_timestamp": 1777118400000000,
+      "arrival_date": "20260425",
+      "event_id": "c24-buy",
+      "event_name": "purchase",
+      "user_pseudo_id": "c24",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1024,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "C24",
+      "amount": 40,
+      "items": [
+        {
+          "item_id": "A",
+          "quantity": 1,
+          "price": 40
+        }
+      ]
+    },
+    {
+      "event_date": "20260426",
+      "event_timestamp": 1777197600000000,
+      "arrival_date": "20260426",
+      "event_id": "c25-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c25",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1025,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260426",
+      "event_timestamp": 1777201200000000,
+      "arrival_date": "20260426",
+      "event_id": "d25-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d25",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2025,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260427",
+      "event_timestamp": 1777284000000000,
+      "arrival_date": "20260427",
+      "event_id": "c26-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c26",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1026,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260427",
+      "event_timestamp": 1777287600000000,
+      "arrival_date": "20260427",
+      "event_id": "d26-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d26",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2026,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260428",
+      "event_timestamp": 1777370400000000,
+      "arrival_date": "20260428",
+      "event_id": "c27-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c27",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1027,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260428",
+      "event_timestamp": 1777374000000000,
+      "arrival_date": "20260428",
+      "event_id": "d27-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d27",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2027,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260429",
+      "event_timestamp": 1777456800000000,
+      "arrival_date": "20260429",
+      "event_id": "c28-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c28",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1028,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260429",
+      "event_timestamp": 1777460400000000,
+      "arrival_date": "20260429",
+      "event_id": "d28-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d28",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2028,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260429",
+      "event_timestamp": 1777464000000000,
+      "arrival_date": "20260429",
+      "event_id": "c28-buy",
+      "event_name": "purchase",
+      "user_pseudo_id": "c28",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1028,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "C28",
+      "amount": 40,
+      "items": [
+        {
+          "item_id": "A",
+          "quantity": 1,
+          "price": 40
+        }
+      ]
+    },
+    {
+      "event_date": "20260430",
+      "event_timestamp": 1777543200000000,
+      "arrival_date": "20260430",
+      "event_id": "c29-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c29",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1029,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260430",
+      "event_timestamp": 1777546800000000,
+      "arrival_date": "20260430",
+      "event_id": "d29-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d29",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2029,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260501",
+      "event_timestamp": 1777629600000000,
+      "arrival_date": "20260501",
+      "event_id": "c30-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c30",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1030,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260501",
+      "event_timestamp": 1777633200000000,
+      "arrival_date": "20260501",
+      "event_id": "d30-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d30",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2030,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260502",
+      "event_timestamp": 1777716000000000,
+      "arrival_date": "20260502",
+      "event_id": "c31-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c31",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1031,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260502",
+      "event_timestamp": 1777719600000000,
+      "arrival_date": "20260502",
+      "event_id": "d31-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d31",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2031,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260503",
+      "event_timestamp": 1777802400000000,
+      "arrival_date": "20260503",
+      "event_id": "c32-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c32",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1032,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260503",
+      "event_timestamp": 1777806000000000,
+      "arrival_date": "20260503",
+      "event_id": "d32-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d32",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2032,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260503",
+      "event_timestamp": 1777809600000000,
+      "arrival_date": "20260503",
+      "event_id": "c32-buy",
+      "event_name": "purchase",
+      "user_pseudo_id": "c32",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1032,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "C32",
+      "amount": 40,
+      "items": [
+        {
+          "item_id": "A",
+          "quantity": 1,
+          "price": 40
+        }
+      ]
+    },
+    {
+      "event_date": "20260504",
+      "event_timestamp": 1777888800000000,
+      "arrival_date": "20260504",
+      "event_id": "c33-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c33",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1033,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260504",
+      "event_timestamp": 1777892400000000,
+      "arrival_date": "20260504",
+      "event_id": "d33-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d33",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2033,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260505",
+      "event_timestamp": 1777968000000000,
+      "arrival_date": "20260505",
+      "event_id": "c0-ref3",
+      "event_name": "refund",
+      "user_pseudo_id": "c0",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1000,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": "C0",
+      "amount": 3,
+      "items": []
+    },
+    {
+      "event_date": "20260505",
+      "event_timestamp": 1777975200000000,
+      "arrival_date": "20260505",
+      "event_id": "c34-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "c34",
+      "device": {
+        "category": "mobile"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "search",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 1034,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    },
+    {
+      "event_date": "20260505",
+      "event_timestamp": 1777978800000000,
+      "arrival_date": "20260505",
+      "event_id": "d34-start",
+      "event_name": "session_start",
+      "user_pseudo_id": "d34",
+      "device": {
+        "category": "desktop"
+      },
+      "traffic_source": {
+        "source": "first_user_only"
+      },
+      "curated_session_source": "email",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 2034,
+            "string_value": null
+          }
+        }
+      ],
+      "transaction_id": null,
+      "amount": null,
+      "items": []
+    }
+  ]
+}

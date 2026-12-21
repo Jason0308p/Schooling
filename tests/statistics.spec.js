@@ -93,7 +93,7 @@ for (const width of [1440, 390]) {
     await expect(page.locator('.catalog-card')).toHaveCount(3);
     await expect(page.locator('.catalog-card').first()).toContainText('統計基礎');
     await page.getByRole('tab', { name: 'SQL 分析', exact: true }).click();
-    await expect(page.locator('.catalog-card')).toHaveCount(5);
+    await expect(page.locator('.catalog-card')).toHaveCount(6);
     await expect(page.locator('.catalog-card')).not.toContainText(['統計基礎']);
     await page.locator('.course-search').fill('統計');
     await expect(page.locator('.catalog-card')).toHaveCount(0);

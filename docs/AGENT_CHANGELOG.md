@@ -2,6 +2,12 @@
 
 This file records durable decisions that future human and AI contributors need to understand. It is not a task log. Add an entry only when a decision changes architecture, content conventions, validation, deployment, or agent workflow.
 
+## 2026-12-18 — 原生 GA4 BigQuery 實作與站內批改分離
+
+- Decision: 新課 `ga4-bigquery-practical` 不複製既有 SQLite 模擬題；以可控 nested fixture、可下載 GoogleSQL、逐層資料契約與獨立核對為核心。課程 `dataset: null`，站內 MCQ 只測方法，不冒稱可執行或批改 BigQuery SQL。
+- Decision: 先發布每個已完成且驗證的實作單元；其餘標為 coming_soon。沒有登入的 BigQuery 測試專案時，只能說本機 fixture/語法解析通過，不能宣稱 GoogleSQL 已在 BigQuery 實跑；任何付費查詢須另行確認範圍。
+- Affected areas: `docs/GA4_BIGQUERY_PRACTICAL_PLAN.md`、新課與資源檔、目錄／行銷路徑、獨立 checker。既有課程 ID、先前待提交修正、Git push 與部署授權不受影響。
+
 ## 2026-11-23 — Offline DS model delivery with locked final evaluation
 
 - Decision: Publish independent `ds-capstone` with three seeded CSV ZIPs (worked/guided/challenge), unique `dsc` IDs, `dataset: null`, a dedicated DS filter and a statistics-to-DS path. The package is observational prediction and remains separate from statistics MAIN and DA randomized analysis.

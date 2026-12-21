@@ -1,0 +1,22 @@
+export const course = {
+  id: 'ga4-bigquery-practical',
+  title: 'GA4 BigQuery 原生資料工程實戰',
+  subtitle: '先定義粒度與口徑，再稽核 nested 事件；下載 GoogleSQL 到自己的 BigQuery 專案執行。',
+  level: '進階 SQL → 實務交付', estimatedHours: 10, dataset: null,
+  audience: ['會 JOIN、CTE、GROUP BY 與視窗函數，準備處理 GA4 export 的分析師／工程師'],
+  outcomes: ['交付明確指標與粒度契約', '稽核原生 event_params、NULL key、跨日及重複 purchase', '建立一事件一列 staging 並稽核重複 key', '建立跨日一 session 一列 fact 並對帳 NULL 排除與日期窗口', '交易與 item 分層去重，核對部分退款與營收', '建置 30 天日期 × 受控 session source × 裝置 mart 並獨立對帳', '重播晚到資料、管控成本與交付分析師可接手的對帳紀錄'],
+  units: [
+    { id: 'gbqp-u01', no: 1, title: '需求契約與原始事件稽核', status: 'published', access: 'free', plannedExercises: 2,
+      summary: '下載固定 nested fixture，執行 GoogleSQL，先看到錯誤再交付 audit 與修正版。MCQ 不是 SQL 自動評分。', load: () => import('./units/u01/unit.js') },
+    { id: 'gbqp-u02', no: 2, title: '事件與工作階段層', status: 'published', access: 'free', plannedExercises: 2,
+      summary: 'GoogleSQL 建一事件一列 staging 與跨日 session fact，稽核重複 key、NULL 排除和窗口截斷。', load: () => import('./units/u02/unit.js') },
+    { id: 'gbqp-u03', no: 3, title: '交易與商品層', status: 'published', access: 'free', plannedExercises: 2,
+      summary: '確定性交易去重、item occurrence 與部分退款分帳；GoogleSQL 在 BigQuery Console 執行。', load: () => import('./units/u03/unit.js') },
+    { id: 'gbqp-u04', no: 4, title: '來源 × 裝置 mart', status: 'published', access: 'free', plannedExercises: 2,
+      summary: '30 天受控 session source × 裝置 mart、退款日與獨立 fact 對帳；GoogleSQL 在 BigQuery Console 執行。', load: () => import('./units/u04/unit.js') },
+    { id: 'gbqp-u05', no: 5, title: '維運與交接', status: 'published', access: 'free', plannedExercises: 2,
+      summary: '隔離 fixture 練習晚到重播、分區重建、成本關卡與分析師交接；GoogleSQL 原生執行未驗證。', load: () => import('./units/u05/unit.js') },
+    { id: 'gbqp-u06', no: 6, title: '全新資料獨立挑戰', status: 'published', access: 'free', plannedExercises: 2,
+      summary: '全新 nested 35 日資料的 SQL、對帳及人工簽收；BigQuery 原生執行未驗證。', load: () => import('./units/u06/unit.js') },
+  ],
+};

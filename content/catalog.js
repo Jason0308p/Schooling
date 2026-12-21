@@ -25,6 +25,14 @@ export const catalog = [
     load: () => import('./courses/bigquery-ga4/course.js'),
   },
   {
+    id: 'ga4-bigquery-practical',
+    title: 'GA4 BigQuery 資料工程實戰：從原始事件到指標表',
+    level: '中階 → 進階實作',
+    tags: ['SQL', 'BigQuery', 'GA4', '資料工程'],
+    blurb: '操作原生巢狀事件、定義資料粒度並稽核跨日指標；GoogleSQL 在 BigQuery 執行，不冒稱站內 SQLite 可批改。',
+    load: () => import('./courses/ga4-bigquery-practical/course.js'),
+  },
+  {
     id: 'looker-studio',
     title: 'Looker Studio 報表設計：GA4 × 廣告儀表板',
     level: '實務',

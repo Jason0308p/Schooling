@@ -1,0 +1,226 @@
+{
+  "schema": "ga4-like-nested-v1",
+  "timezone": "UTC",
+  "events": [
+    {
+      "event_date": "20260101",
+      "event_timestamp": 1767311940000000,
+      "event_name": "session_start",
+      "user_pseudo_id": "u1",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 101
+          }
+        },
+        {
+          "key": "source",
+          "value": {
+            "string_value": "newsletter"
+          }
+        },
+        {
+          "key": "source",
+          "value": {
+            "string_value": "duplicate"
+          }
+        }
+      ],
+      "traffic_source": {
+        "source": "first_google"
+      },
+      "device": {
+        "category": "mobile"
+      },
+      "ecommerce": null,
+      "items": []
+    },
+    {
+      "event_date": "20260102",
+      "event_timestamp": 1767312060000000,
+      "event_name": "page_view",
+      "user_pseudo_id": "u1",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 101
+          }
+        },
+        {
+          "key": "page_location",
+          "value": {
+            "string_value": "/sale"
+          }
+        }
+      ],
+      "traffic_source": {
+        "source": "first_google"
+      },
+      "device": {
+        "category": "mobile"
+      },
+      "ecommerce": null,
+      "items": []
+    },
+    {
+      "event_date": "20260102",
+      "event_timestamp": 1767312120000000,
+      "event_name": "purchase",
+      "user_pseudo_id": "u1",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 101
+          }
+        }
+      ],
+      "traffic_source": {
+        "source": "first_google"
+      },
+      "device": {
+        "category": "mobile"
+      },
+      "ecommerce": {
+        "transaction_id": "T1",
+        "purchase_revenue": 30
+      },
+      "items": [
+        {
+          "item_id": "a",
+          "quantity": 1
+        },
+        {
+          "item_id": "b",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "event_date": "20260102",
+      "event_timestamp": 1767312180000000,
+      "event_name": "purchase",
+      "user_pseudo_id": "u1",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 101
+          }
+        }
+      ],
+      "traffic_source": {
+        "source": "first_google"
+      },
+      "device": {
+        "category": "mobile"
+      },
+      "ecommerce": {
+        "transaction_id": "T1",
+        "purchase_revenue": 30
+      },
+      "items": [
+        {
+          "item_id": "a",
+          "quantity": 1
+        },
+        {
+          "item_id": "b",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "event_date": "20260102",
+      "event_timestamp": 1767312000000000,
+      "event_name": "page_view",
+      "user_pseudo_id": "u2",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 202
+          }
+        }
+      ],
+      "traffic_source": null,
+      "device": {
+        "category": "desktop"
+      },
+      "ecommerce": null,
+      "items": []
+    },
+    {
+      "event_date": "20260102",
+      "event_timestamp": 1767312060000000,
+      "event_name": "purchase",
+      "user_pseudo_id": "u2",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 202
+          }
+        }
+      ],
+      "traffic_source": null,
+      "device": {
+        "category": "desktop"
+      },
+      "ecommerce": {
+        "transaction_id": "T2",
+        "purchase_revenue": 15
+      },
+      "items": [
+        {
+          "item_id": "c",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "event_date": "20260102",
+      "event_timestamp": 1767312120000000,
+      "event_name": "page_view",
+      "user_pseudo_id": null,
+      "event_params": [
+        {
+          "key": "page_location",
+          "value": {
+            "string_value": "/unknown"
+          }
+        }
+      ],
+      "traffic_source": null,
+      "device": {
+        "category": "mobile"
+      },
+      "ecommerce": null,
+      "items": []
+    },
+    {
+      "event_date": "20260103",
+      "event_timestamp": 1767398400000000,
+      "event_name": "page_view",
+      "user_pseudo_id": "u3",
+      "event_params": [
+        {
+          "key": "ga_session_id",
+          "value": {
+            "int_value": 303
+          }
+        }
+      ],
+      "traffic_source": {
+        "source": "first_direct"
+      },
+      "device": {
+        "category": "mobile"
+      },
+      "ecommerce": null,
+      "items": []
+    }
+  ]
+}

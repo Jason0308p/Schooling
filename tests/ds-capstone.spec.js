@@ -23,7 +23,7 @@ for (const width of [1440, 390]) test(`DS path downloads and wrong/right checkpo
   await page.getByRole('tab', { name: 'DA 專案', exact: true }).click();
   await expect(page.locator('.catalog-card')).toHaveCount(1);
   await page.getByRole('tab', { name: 'SQL 分析', exact: true }).click();
-  await expect(page.locator('.catalog-card')).toHaveCount(5);
+  await expect(page.locator('.catalog-card')).toHaveCount(6);
   await page.goto('/#/course/ds-capstone');
   await expect(page.locator('h1')).toContainText('DS 工作實戰');
   const { unit } = await import('../content/courses/ds-capstone/units/u01/unit.js');

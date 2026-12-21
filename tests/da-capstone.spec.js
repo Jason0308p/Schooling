@@ -14,7 +14,7 @@ for (const width of [1440,390]) test(`DA tasks, downloads and checkpoints ${widt
  await expect(page.getByText('DA 工作交付路徑',{exact:true})).toBeVisible();
  await page.getByRole('tab',{name:'DA 專案',exact:true}).click();await expect(page.locator('.catalog-card')).toHaveCount(1);
  await expect(page.locator('.catalog-card')).toContainText('DA 工作實戰');
- await page.getByRole('tab',{name:'SQL 分析',exact:true}).click();await expect(page.locator('.catalog-card')).toHaveCount(5);
+ await page.getByRole('tab',{name:'SQL 分析',exact:true}).click();await expect(page.locator('.catalog-card')).toHaveCount(6);
  await page.goto('/#/course/da-capstone'); await expect(page.locator('h1')).toContainText('DA 工作實戰');
  const {unit}=await import('../content/courses/da-capstone/units/u01/unit.js');
  for(let i=0;i<3;i++){
