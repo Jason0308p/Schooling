@@ -19,7 +19,7 @@ export const unit = {
       exercises: [
         {
           id: 'int.u01.l01.e01',
-          title: '各分類銷售前五名商品',
+          title: '整體銷售前五名商品（附分類）',
           difficulty: 2,
           scenario: '面試限時 15 分鐘：從成交明細找出銷量最高的商品。',
           prompt: `銷量相同時以 product_id ASC 決勝。

@@ -6,24 +6,24 @@ export const unit = {
   lessons: [
     {
       id: 'u07-l01',
-      title: '轉換漏斗',
+      title: '事件觸及統計',
       minutes: 20,
       objectives: [
-        '用 COUNT(DISTINCT session_id) 計算各漏斗階段的不重複 session 數',
-        '以 CTE 建立多階段漏斗並一次呈現',
-        '用 LAG() 和 NULLIF 計算相鄰階段轉換率',
-        '理解為何漏斗分析應使用 session 而非 event 計數',
+        '用 COUNT(DISTINCT session_id) 計算各事件的不重複 session 數',
+        '以 CTE 一次呈現多種事件觸及量',
+        '用 LAG() 和 NULLIF 計算相鄰事件觸及量比值',
+        '區分事件觸及量與依序完成的轉換漏斗',
       ],
       body: md('./l01.md'),
       exercises: [
         {
           id: 'sqlf.u07.l01.e01',
-          title: '建立完整轉換漏斗',
+          title: '統計五種事件觸及量',
           difficulty: 2,
-          scenario: '產品經理想了解目前網站整體的轉換漏斗，從瀏覽到購買各階段有多少不重複 session。',
-          prompt: `計算完整轉換漏斗，包含 5 個階段：\`page_view\`、\`view_item\`、\`add_to_cart\`、\`begin_checkout\`、\`purchase\`。
+          scenario: '產品經理想了解五種事件各有多少不重複 session；此統計不檢查先後順序。',
+          prompt: `統計 5 種事件的獨立 session 觸及量（不檢查先後順序）：\`page_view\`、\`view_item\`、\`add_to_cart\`、\`begin_checkout\`、\`purchase\`。
 
-每個階段統計不重複的 \`session_id\` 數量，欄位命名為 \`sessions\`。
+每種事件統計不重複的 \`session_id\` 數量，欄位命名為 \`sessions\`。
 
 用 \`CASE\` 產生 \`step\` 欄位（1–5 依序對應上述 event_name）。
 
@@ -56,9 +56,9 @@ ORDER BY step;`,
             'CASE WHEN event_name = \'page_view\' THEN 1 ... END AS step',
             'WHERE 子句只保留這 5 種 event_name',
           ],
-          explanation: `漏斗分析的關鍵是用 \`COUNT(DISTINCT session_id)\` 而非 \`COUNT(*)\`，避免同一 session 多次觸發同一事件被重複計算。
+          explanation: `事件觸及統計用 \`COUNT(DISTINCT session_id)\` 而非 \`COUNT(*)\`，避免同一 session 多次觸發同一事件被重複計算。
 
-\`CASE\` 產生自訂排序欄位 \`step\`，讓漏斗能依業務邏輯（而非字母順序）排列。`,
+各事件獨立計數，同一 session 不必先觸發前一事件。\`CASE\` 產生展示順序 \`step\`，不代表驗證過行為順序。`,
           negatives: [
             `SELECT event_name, COUNT(*) AS sessions FROM events WHERE event_name IN ('page_view','view_item','add_to_cart','begin_checkout','purchase') GROUP BY event_name ORDER BY sessions DESC`,
             `SELECT event_name, COUNT(DISTINCT session_id) AS sessions FROM events GROUP BY event_name ORDER BY sessions DESC`,
@@ -67,10 +67,10 @@ ORDER BY step;`,
         },
         {
           id: 'sqlf.u07.l01.e02',
-          title: '漏斗加入相鄰階段轉換率',
+          title: '相鄰事件觸及量比值',
           difficulty: 3,
-          scenario: '行銷主管看完漏斗後，想知道每個環節的轉換率，找出流失最嚴重的瓶頸。',
-          prompt: `在轉換漏斗基礎上，加入相鄰階段轉換率 \`conv_rate\`（%，四捨五入至 1 位小數）。
+          scenario: '行銷主管想比較相鄰事件的 session 觸及量；獨立計數不能用來定位順序漏斗的流失。',
+          prompt: `在事件觸及量基礎上，加入相鄰事件 session 數比值 \`conv_rate\`（%，四捨五入至 1 位小數；欄名沿用既有契約，並非依序轉換率）。
 
 第一階段（\`page_view\`）的 \`conv_rate\` 為 \`NULL\`（無前一階段）。
 
@@ -112,7 +112,7 @@ ORDER BY step;`,
             '第二個 CTE：LAG(sessions) OVER (ORDER BY step) AS prev_sessions',
             '最後 SELECT：ROUND(sessions * 100.0 / NULLIF(prev_sessions, 0), 1)',
           ],
-          explanation: `\`LAG(col) OVER (ORDER BY step)\` 取上一列的值，第一列自然回傳 NULL，所以 \`page_view\` 的 \`conv_rate\` 就是 NULL。
+          explanation: `\`LAG(col) OVER (ORDER BY step)\` 取上一列的值，第一列自然回傳 NULL，所以 \`page_view\` 的 \`conv_rate\` 就是 NULL。各事件 session 集合獨立，這個比值可能超過 100%；真正漏斗須驗證同一 session 的事件時間順序和窗口。
 
 \`NULLIF(prev_sessions, 0)\` 是防禦性寫法：當前一階段 session 數為 0 時避免除以零。\`100.0\` 強制浮點除法，否則整數除法在 SQLite 會捨去小數。`,
           negatives: [
@@ -333,7 +333,7 @@ LIMIT 20;`,
 
 - **VIP**：frequency >= 5 且 monetary >= 10000
 - **活躍**：frequency >= 3 或 monetary >= 5000
-- **沉睡**：recency <= 180
+- **沉睡**：recency > 180，且未符合前兩項條件
 - **其他**：以上皆不符合
 
 用 **CTE** 先算 RFM 再分群。
@@ -356,7 +356,7 @@ segmented AS (
     CASE
       WHEN frequency >= 5 AND monetary >= 10000 THEN 'VIP'
       WHEN frequency >= 3 OR  monetary >= 5000  THEN '活躍'
-      WHEN recency <= 180                        THEN '沉睡'
+      WHEN recency > 180                         THEN '沉睡'
       ELSE '其他'
     END AS segment
   FROM rfm
@@ -374,11 +374,11 @@ ORDER BY customer_count DESC;`,
             '最後 SELECT 做 GROUP BY segment',
             'CASE WHEN 順序很重要：VIP 條件放最前',
           ],
-          explanation: `\`CASE WHEN\` 短路求值：遇到第一個符合的條件就停止。VIP 放最前面確保高頻高消費客戶優先被分到 VIP，不會落入「活躍」群。
+          explanation: `\`CASE WHEN\` 依序判斷：遇到第一個符合的條件就停止。VIP 放最前面確保高頻高消費客戶優先被分到 VIP，不會落入「活躍」群。「沉睡」限未達上述消費門檻、且超過 180 天未購；下題的 90 天高價值喚回名單不是這個互斥分群。
 
 兩個 CTE 的設計讓程式碼更清晰：第一層算指標，第二層做分群，最後一層做彙總統計。`,
           negatives: [
-            `WITH rfm AS (SELECT customer_id, CAST(julianday('2026-06-30') - julianday(MAX(order_date)) AS INTEGER) AS recency, COUNT(DISTINCT order_id) AS frequency, ROUND(SUM(total_amount)) AS monetary FROM orders WHERE status = 'completed' AND order_date <= '2026-06-30' GROUP BY customer_id) SELECT CASE WHEN frequency >= 3 OR monetary >= 5000 THEN '活躍' WHEN frequency >= 5 AND monetary >= 10000 THEN 'VIP' WHEN recency <= 180 THEN '沉睡' ELSE '其他' END AS segment, COUNT(*) AS customer_count, ROUND(AVG(monetary)) AS avg_monetary FROM rfm GROUP BY segment ORDER BY customer_count DESC`,
+            `WITH rfm AS (SELECT customer_id, CAST(julianday('2026-06-30') - julianday(MAX(order_date)) AS INTEGER) AS recency, COUNT(DISTINCT order_id) AS frequency, ROUND(SUM(total_amount)) AS monetary FROM orders WHERE status = 'completed' AND order_date <= '2026-06-30' GROUP BY customer_id) SELECT CASE WHEN frequency >= 3 OR monetary >= 5000 THEN '活躍' WHEN frequency >= 5 AND monetary >= 10000 THEN 'VIP' WHEN recency > 180 THEN '沉睡' ELSE '其他' END AS segment, COUNT(*) AS customer_count, ROUND(AVG(monetary)) AS avg_monetary FROM rfm GROUP BY segment ORDER BY customer_count DESC`,
           ],
           ordered: true,
         },
@@ -389,7 +389,7 @@ ORDER BY customer_count DESC;`,
           scenario: 'CRM 專員想發送喚醒郵件給「很久沒買，但歷史消費高」的會員，這批人是最值得挽回的。',
           prompt: `所有指標只讀取 order_date <= '2026-06-30' 的訂單（含截止日）。
 
-找出「沉睡高價值客戶」：
+找出「高價值逾 90 天未購喚回名單」（獨立篩選，不等於上一題的「沉睡」分群）：
 
 - \`recency\` > 90（最後購買距今超過 90 天）
 - \`monetary\` > 5000（歷史消費超過 5000）
@@ -422,7 +422,7 @@ ORDER BY monetary DESC;`,
           ],
           explanation: `這題展示了 CTE 的一大優點：先把複雜的計算封裝起來，外層就能像查普通資料表一樣用 \`WHERE\` 篩選。
 
-沉睡高價值客戶對業績的潛在貢獻最大，是 CRM 行動的優先目標。`,
+這是候選喚回名單；是否值得優先聯繫仍需衡量回應率與成本。`,
           negatives: [
             `WITH rfm AS (SELECT customer_id, CAST(julianday('2026-06-30') - julianday(MAX(order_date)) AS INTEGER) AS recency, COUNT(DISTINCT order_id) AS frequency, ROUND(SUM(total_amount)) AS monetary FROM orders WHERE status = 'completed' AND order_date <= '2026-06-30' GROUP BY customer_id) SELECT customer_id, recency, frequency, monetary FROM rfm WHERE recency > 90 OR monetary > 5000 ORDER BY monetary DESC`,
             `WITH rfm AS (SELECT customer_id, CAST(julianday('2026-06-30') - julianday(MAX(order_date)) AS INTEGER) AS recency, COUNT(DISTINCT order_id) AS frequency, ROUND(SUM(total_amount)) AS monetary FROM orders WHERE order_date <= '2026-06-30' GROUP BY customer_id) SELECT customer_id, recency, frequency, monetary FROM rfm WHERE recency > 90 AND monetary > 5000 ORDER BY monetary DESC`,

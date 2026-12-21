@@ -63,28 +63,28 @@ FROM products
 WHERE is_active = 1
 ORDER BY product_id ASC;`,
           ],
-          ordered: false,
+          ordered: true,
         },
         {
           id: 'sqlf.u08.l01.e02',
           title: '找出過期 pending 訂單（UPDATE 前驗證）',
           difficulty: 2,
           scenario:
-            '系統中有一批很久以前的 pending 訂單從未處理，需要把它們批量改為 cancelled。執行 UPDATE 前先確認影響範圍。',
-          prompt: `在執行 \`UPDATE orders SET status = 'cancelled' WHERE status = 'pending' AND status = 'pending' 的所有訂單（準備批量處理）\` 之前，請先寫一個 SELECT 語句來驗證影響範圍。
+            '要取消指定日期以前仍為 pending 的訂單；執行 UPDATE 前先確認影響範圍。',
+          prompt: `在執行 \`UPDATE orders SET status = 'cancelled' WHERE status = 'pending' AND order_date < '2026-07-01'\` 之前，請先寫一個 SELECT 語句來驗證完整影響範圍，不要限制筆數。
 
 回傳欄位：\`order_id\`、\`customer_id\`、\`order_date\`、\`status\`、\`total_amount\`
-條件：\`status = 'pending'\` 且 \`order_date < '2026-01-01'\`
-排序：\`order_date\` ASC`,
+條件：\`status = 'pending'\` 且 \`order_date < '2026-07-01'\`
+排序：\`order_date\` ASC，同日依 \`order_id\` ASC`,
           answer: `SELECT order_id, customer_id, order_date, status, total_amount
 FROM orders
 WHERE status = 'pending'
-ORDER BY order_date ASC
-LIMIT 20;`,
+  AND order_date < '2026-07-01'
+ORDER BY order_date ASC, order_id ASC;`,
           hints: [
             "FROM 子句使用 orders 表",
-            "日期比較使用 order_date < '2026-01-01'（TEXT 格式在 SQLite 中可直接比較 ISO 日期）",
-            "WHERE 需要同時滿足 status = 'pending' AND order_date < '2026-01-01'",
+            "日期比較使用 order_date < '2026-07-01'（ISO 日期文字可直接比較）",
+            "WHERE 同時滿足 status = 'pending' AND order_date < '2026-07-01'；不要加 LIMIT",
           ],
           explanation: `這個 SELECT 對應的 UPDATE 是：
 
@@ -92,26 +92,22 @@ LIMIT 20;`,
 UPDATE orders
 SET status = 'cancelled'
 WHERE status = 'pending'
-  AND order_date < '2026-01-01';
+  AND order_date < '2026-07-01';
 \`\`\`
 
 **驗證重點：**
 1. **筆數**：確認影響的訂單數量是否合理
-2. **日期範圍**：最早的 order_date 是否確實是很久以前的舊訂單
+2. **日期範圍**：每筆 order_date 是否都早於指定日期
 3. **total_amount**：確認這些訂單的金額，評估風險
 
 如果結果裡有很新的訂單或金額很大的訂單，就要停下來重新確認業務邏輯，不要貿然更新。`,
           negatives: [
             `SELECT order_id, customer_id, order_date, status, total_amount
 FROM orders
-WHERE status = 'pending'
-ORDER BY order_date ASC;`,
-            `SELECT order_id, customer_id, order_date, status, total_amount
-FROM orders
-WHERE order_date < '2026-01-01'
+WHERE order_date < '2026-07-01'
 ORDER BY order_date ASC;`,
           ],
-          ordered: false,
+          ordered: true,
         },
       ],
     },
@@ -163,50 +159,35 @@ VALUES (max_id + 1, 'SKU-XXX', '新商品名稱', '分類', 價格, 成本, '202
         },
         {
           id: 'sqlf.u08.l02.e02',
-          title: '找出孤兒訂單（INSERT 前資料完整性驗證）',
+          title: '統計孤兒訂單（INSERT 前資料完整性驗證）',
           difficulty: 2,
           scenario:
-            '在為 orders 表建立外鍵約束前，先檢查資料完整性：找出在 orders 中有記錄但在 customers 中找不到對應 customer_id 的訂單（孤兒訂單）。',
-          prompt: `請寫一個 SELECT 語句，找出 orders 表中，\`customer_id\` 在 customers 表中**不存在**的訂單。
+            '在為 orders 表建立外鍵約束前，先統計在 customers 中找不到對應 customer_id 的訂單（孤兒訂單）。',
+          prompt: `請統計 orders 表中，\`customer_id\` 在 customers 表中**不存在**的訂單數。
 
-回傳欄位：\`order_id\`、\`customer_id\`
-排序：\`order_id\` ASC`,
-          answer: `SELECT c.customer_id, c.name, c.signup_date
-FROM customers c
-WHERE NOT EXISTS (
-  SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id
-)
-ORDER BY c.customer_id ASC
-LIMIT 20;`,
+回傳單一欄位 \`orphan_count\`。`,
+          answer: `SELECT COUNT(*) AS orphan_count
+FROM orders o
+LEFT JOIN customers c ON o.customer_id = c.customer_id
+WHERE c.customer_id IS NULL;`,
           hints: [
             "使用 LEFT JOIN：orders LEFT JOIN customers",
             "LEFT JOIN 後，在 customers 找不到對應記錄的列，customers 的欄位會是 NULL",
             "WHERE c.customer_id IS NULL 篩選出沒有對應客戶的訂單",
           ],
-          explanation: `這個查詢模擬了 FOREIGN KEY 約束的檢查邏輯。在建立外鍵前，應先確認資料是乾淨的：
-
-\`\`\`sql
--- 若要為 orders 加上外鍵約束
-ALTER TABLE orders
-ADD CONSTRAINT fk_orders_customer
-FOREIGN KEY (customer_id) REFERENCES customers(customer_id);
-\`\`\`
-
-如果這個 SELECT 查出任何結果，代表資料庫中已有「孤兒訂單」——這些訂單的 customer_id 沒有對應的客戶。建立外鍵前必須先清理這些資料，否則外鍵建立會失敗。
+          explanation: `這個查詢統計既有訂單是否引用不存在的客戶；計數為 0 表示目前沒有孤兒訂單。SQLite 不支援用 \`ALTER TABLE ... ADD CONSTRAINT\` 補加外鍵；要重建帶外鍵的資料表並遷移資料。
 
 **LEFT JOIN + IS NULL 的邏輯：**
 - LEFT JOIN 保留左表（orders）所有列
 - 右表（customers）無對應時，右表欄位為 NULL
 - \`WHERE c.customer_id IS NULL\` 篩選出「沒有對應客戶」的訂單`,
           negatives: [
-            `SELECT o.order_id, o.customer_id
+            `SELECT COUNT(*) AS orphan_count
 FROM orders o
-INNER JOIN customers c ON o.customer_id = c.customer_id
-ORDER BY o.order_id ASC;`,
-            `SELECT o.order_id, o.customer_id
+INNER JOIN customers c ON o.customer_id = c.customer_id;`,
+            `SELECT COUNT(*) AS orphan_count
 FROM orders o
-LEFT JOIN customers c ON o.customer_id = c.customer_id
-ORDER BY o.order_id ASC;`,
+LEFT JOIN customers c ON o.customer_id = c.customer_id;`,
           ],
           ordered: false,
         },
@@ -225,27 +206,23 @@ ORDER BY o.order_id ASC;`,
       exercises: [
         {
           id: 'sqlf.u08.l03.e01',
-          title: '外鍵完整性檢查（模擬 FOREIGN KEY 約束）',
+          title: '外鍵完整性計數（模擬 FOREIGN KEY 約束）',
           difficulty: 2,
           scenario:
-            '在為 orders 表加上 FOREIGN KEY 約束前，需要先確認資料完整性。找出 orders 中有哪些 customer_id 在 customers 表中不存在。',
-          prompt: `請寫一個 SELECT 語句，找出 orders 表中，\`customer_id\` 在 customers 表中**不存在**的訂單，模擬 FOREIGN KEY 約束的檢查。
+            '在為 orders 表加上 FOREIGN KEY 約束前，先統計有多少訂單引用不存在的 customer_id。',
+          prompt: `請統計 orders 表中，\`customer_id\` 在 customers 表中**不存在**的訂單數，檢查既有資料。
 
-回傳欄位：\`order_id\`、\`customer_id\`
-排序：\`order_id\` ASC`,
-          answer: `SELECT c.customer_id, c.name
-FROM customers c
-WHERE NOT EXISTS (
-  SELECT 1 FROM orders o WHERE o.customer_id = c.customer_id
-)
-ORDER BY c.customer_id ASC
-LIMIT 20;`,
+回傳單一欄位 \`orphan_count\`。`,
+          answer: `SELECT COUNT(*) AS orphan_count
+FROM orders o
+LEFT JOIN customers c ON o.customer_id = c.customer_id
+WHERE c.customer_id IS NULL;`,
           hints: [
             "使用 LEFT JOIN 來找出「左表有、右表無」的情況",
             "JOIN 條件：o.customer_id = c.customer_id",
             "WHERE c.customer_id IS NULL 篩選出孤兒訂單",
           ],
-          explanation: `這個查詢直接模擬了 SQLite 開啟 FOREIGN KEY 約束時的行為：
+          explanation: `這個查詢檢查既有訂單的客戶參照；計數為 0 表示目前沒有孤兒訂單。SQLite 的外鍵定義範例：
 
 \`\`\`sql
 PRAGMA foreign_keys = ON;
@@ -253,19 +230,18 @@ PRAGMA foreign_keys = ON;
 CREATE TABLE orders (
     order_id    INTEGER PRIMARY KEY,
     customer_id INTEGER NOT NULL,
-    ...
+    order_date TEXT NOT NULL,
     FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
 );
 \`\`\`
 
 開啟外鍵後，若嘗試插入 customer_id 不存在於 customers 的訂單，SQLite 會直接報錯拒絕。
 
-但在已有資料的情況下要「補加」外鍵前，必須先跑這個 SELECT 確認沒有孤兒資料。若有，需要先修正（更新為正確的 customer_id 或刪除孤兒訂單），才能成功建立約束。`,
+已有資料若要補上外鍵，須先修正孤兒訂單，再重建帶外鍵的資料表並遷移資料；SQLite 不支援 \`ALTER TABLE ... ADD CONSTRAINT\`。`,
           negatives: [
-            `SELECT o.order_id, o.customer_id
+            `SELECT COUNT(*) AS orphan_count
 FROM orders o
-WHERE o.customer_id NOT IN (SELECT customer_id FROM customers WHERE customer_id IS NOT NULL)
-ORDER BY o.order_id ASC;`,
+INNER JOIN customers c ON o.customer_id = c.customer_id;`,
           ],
           ordered: false,
         },
@@ -284,30 +260,24 @@ ORDER BY o.order_id ASC;`,
       exercises: [
         {
           id: 'sqlf.u08.l04.e01',
-          title: '找出沒有明細的訂單（資料異常檢查）',
+          title: '統計沒有明細的訂單（資料異常檢查）',
           difficulty: 2,
           scenario:
-            '在 Transaction 保護下建立訂單時，orders 和 order_items 必須同時成功。現在要找出 orders 中沒有任何 order_items 明細的異常訂單，這類訂單就是 Transaction 失敗時的「殘留資料」。',
-          prompt: `請寫一個 SELECT 語句，找出 orders 表中，在 order_items 表裡**沒有任何明細記錄**的訂單。
+            '建立訂單時，orders 和 order_items 應在同一個 Transaction 寫入。請統計沒有明細的訂單，檢查是否有異常。',
+          prompt: `請統計 orders 表中，在 order_items 表裡**沒有任何明細記錄**的訂單數。
 
-回傳欄位：\`order_id\`、\`order_date\`、\`total_amount\`
-排序：\`order_id\` ASC`,
-          answer: `SELECT
-  order_id,
-  order_date,
-  coupon_code,
-  discount,
-  total_amount
-FROM orders
-WHERE discount > 0
-ORDER BY discount DESC
-LIMIT 20`,
+回傳單一欄位 \`missing_items_count\`。`,
+          answer: `SELECT COUNT(*) AS missing_items_count
+FROM orders o
+WHERE NOT EXISTS (
+  SELECT 1 FROM order_items oi WHERE oi.order_id = o.order_id
+);`,
           hints: [
             "使用 NOT EXISTS 子查詢，找出在 order_items 中找不到對應 order_id 的訂單",
             "子查詢：SELECT 1 FROM order_items WHERE order_id = o.order_id",
             "也可以用 LEFT JOIN + IS NULL 達到相同效果",
           ],
-          explanation: `使用 NOT EXISTS 的寫法：
+          explanation: `\`NOT EXISTS\` 檢查每筆訂單是否沒有對應明細；計數為 0 表示目前沒有這類異常。要列出明細供調查，可用：
 
 \`\`\`sql
 SELECT o.order_id, o.order_date, o.total_amount
@@ -328,8 +298,7 @@ WHERE oi.order_id IS NULL
 ORDER BY o.order_id ASC;
 \`\`\`
 
-**為什麼這類訂單存在？**
-這通常是 Transaction 沒有正確使用造成的。正確做法是：
+若有結果，可能是未把新增訂單和明細放進同一個 Transaction，也可能是明細被刪除；不能只憑查詢判定原因。新增時應把兩步放在同一個 Transaction：
 
 \`\`\`sql
 BEGIN TRANSACTION;
@@ -340,16 +309,14 @@ COMMIT;
 -- 任何一步失敗就 ROLLBACK
 \`\`\`
 
-有了 Transaction，就不會出現「有訂單但沒明細」的情況。`,
+若明細插入失敗，應 ROLLBACK 而不是 COMMIT；Transaction 不能阻止之後單獨刪除明細。`,
           negatives: [
-            `SELECT o.order_id, o.order_date, o.total_amount
+            `SELECT COUNT(*) AS missing_items_count
 FROM orders o
-LEFT JOIN order_items oi ON o.order_id = oi.order_id
-ORDER BY o.order_id ASC;`,
-            `SELECT o.order_id, o.order_date, o.total_amount
+LEFT JOIN order_items oi ON o.order_id = oi.order_id;`,
+            `SELECT COUNT(*) AS missing_items_count
 FROM orders o
-INNER JOIN order_items oi ON o.order_id = oi.order_id
-ORDER BY o.order_id ASC;`,
+INNER JOIN order_items oi ON o.order_id = oi.order_id;`,
           ],
           ordered: false,
         },
